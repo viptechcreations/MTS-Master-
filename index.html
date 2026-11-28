@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MTS Master | Padho PDF Se, Jeeto Mock Se</title>
+  <title>MTS Master | SSC MTS PDF Revision &amp; Chapter-Wise Mock</title>
 
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,30 +16,26 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            surface: '#f4f7fb',
-            royal: '#2563eb',
-            indigoAccent: '#4f46e5',
-          }
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { surface: '#f4f7fb', royal: '#2563eb', indigoAccent: '#4f46e5' }
         }
       }
     };
   </script>
+
+  <!-- PDF.js CDN for 100% Inline Canvas Rendering (Zero Downloads) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-<body class="bg-[#f4f7fb] text-[#0f172a] font-sans min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+<body class="bg-[#f4f7fb] text-slate-900 font-sans min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
 
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-[200] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[200] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- ==================== TOP LIGHT NAVIGATION BAR ==================== -->
+  <!-- ==================== TOP NAVBAR ==================== -->
   <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- App Logo & Title -->
       <button onclick="goHome()" class="flex items-center gap-2.5 text-left cursor-pointer group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#4f46e5] flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-blue-500/20 group-hover:scale-105 transition">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#4f46e5] flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
           ⚡
         </div>
         <div>
@@ -52,173 +48,126 @@
         </div>
       </button>
 
-      <!-- Right Action Button -->
-      <div class="flex items-center gap-2.5">
-        <button onclick="openAddChapterModal()" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-500/25 transition flex items-center gap-1.5 cursor-pointer">
-          <span class="text-base leading-none">＋</span>
-          <span>Add Chapter / PDF</span>
-        </button>
-      </div>
+      <button onclick="openAddChapterModal()" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+        <span class="text-base leading-none">+</span>
+        <span>Add Chapter / PDF</span>
+      </button>
     </div>
   </nav>
 
-  <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+  <!-- ==================== MAIN CONTAINER ==================== -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
 
     <!-- ==================== VIEW 1: HOME SCREEN ==================== -->
     <main id="homeView" class="space-y-6">
 
-      <!-- PROMINENT HOME SCREEN HERO IMAGE BANNER -->
+      <!-- HERO BANNER IMAGE -->
       <section class="relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-md">
-        <!-- Banner Visual Layer (Default Crisp SVG Illustration OR User Uploaded Image) -->
-        <div class="relative w-full min-h-[230px] sm:min-h-[260px] md:min-h-[280px] flex items-end overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-100">
+        <div class="relative w-full min-h-[220px] sm:min-h-[260px] flex items-end overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-100">
 
-          <!-- Default Rich Illustrated Banner SVG (Study Desk, Books, Target Bullseye, Trophy) -->
-          <svg id="defaultHeroSvg" class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SSC MTS Target Study Desk Banner">
+          <!-- Default Crisp Inline SVG Study Desk Illustration -->
+          <svg id="defaultHeroSvg" class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SSC MTS Study Desk Banner">
             <defs>
-              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="bgSky" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#eff6ff" />
-                <stop offset="45%" stop-color="#e0e7ff" />
+                <stop offset="50%" stop-color="#e0e7ff" />
                 <stop offset="100%" stop-color="#dbeafe" />
               </linearGradient>
-              <linearGradient id="deskGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="100%" stop-color="#e2e8f0" />
-              </linearGradient>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="goldCup" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#fbbf24" />
                 <stop offset="100%" stop-color="#d97706" />
               </linearGradient>
-              <linearGradient id="blueBook" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#2563eb" />
-                <stop offset="100%" stop-color="#4f46e5" />
-              </linearGradient>
             </defs>
+            <rect width="1200" height="340" fill="url(#bgSky)" />
+            <circle cx="150" cy="50" r="130" fill="#bfdbfe" opacity="0.45" />
+            <circle cx="1050" cy="80" r="160" fill="#c7d2fe" opacity="0.5" />
 
-            <!-- Soft Bright Background -->
-            <rect width="1200" height="360" fill="url(#skyGrad)" />
-
-            <!-- Decorative Subtle Circles & Grid Dots -->
-            <circle cx="140" cy="60" r="140" fill="#bfdbfe" opacity="0.45" />
-            <circle cx="1060" cy="80" r="170" fill="#c7d2fe" opacity="0.5" />
-            <circle cx="720" cy="40" r="90" fill="#bae6fd" opacity="0.45" />
-
-            <!-- Right-Side Study Scene Illustration -->
-            <g transform="translate(650, 20)">
-              <!-- Floating Badge: SSC MTS TARGET -->
-              <g transform="translate(220, 18)">
-                <rect x="0" y="0" width="210" height="36" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-                <circle cx="22" cy="18" r="7" fill="#10b981" />
-                <text x="38" y="23" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1e293b" letter-spacing="0.8">SSC MTS TARGET</text>
-              </g>
-
+            <!-- Right-Side Desk, Books, Trophy & Bullseye -->
+            <g transform="translate(670, 20)">
               <!-- Target Bullseye -->
-              <g transform="translate(365, 145)">
-                <circle cx="0" cy="0" r="68" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" />
-                <circle cx="0" cy="0" r="52" fill="#ef4444" opacity="0.9" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" />
-                <circle cx="0" cy="0" r="21" fill="#2563eb" />
-                <circle cx="0" cy="0" r="9" fill="#fbbf24" />
-                <!-- Arrow hitting bullseye -->
-                <line x1="62" y1="-56" x2="5" y2="-4" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+              <g transform="translate(350, 128)">
+                <circle cx="0" cy="0" r="64" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" />
+                <circle cx="0" cy="0" r="48" fill="#ef4444" opacity="0.92" />
+                <circle cx="0" cy="0" r="33" fill="#ffffff" />
+                <circle cx="0" cy="0" r="19" fill="#2563eb" />
+                <circle cx="0" cy="0" r="8" fill="#fbbf24" />
+                <line x1="58" y1="-52" x2="5" y2="-4" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
                 <polygon points="0,0 14,-2 8,-12" fill="#0f172a" />
-                <polygon points="56,-50 74,-52 66,-64" fill="#10b981" />
-                <polygon points="48,-43 52,-61 64,-53" fill="#059669" />
+                <polygon points="52,-46 70,-48 62,-60" fill="#10b981" />
               </g>
 
-              <!-- Golden Trophy -->
-              <g transform="translate(185, 118)">
-                <!-- Handles -->
-                <path d="M 18 18 C 0 18, 0 46, 20 48" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
-                <path d="M 62 18 C 80 18, 80 46, 60 48" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
-                <!-- Cup -->
-                <path d="M 16 12 H 64 V 38 C 64 56, 52 66, 40 66 C 28 66, 16 56, 16 38 Z" fill="url(#goldGrad)" />
-                <!-- Shine -->
-                <path d="M 24 20 V 38 C 24 46, 29 52, 34 55" fill="none" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" opacity="0.8" />
-                <!-- Stem & Base -->
-                <rect x="35" y="66" width="10" height="20" fill="#d97706" />
-                <rect x="22" y="86" width="36" height="8" rx="3" fill="#b45309" />
-                <rect x="16" y="94" width="48" height="10" rx="4" fill="#1e293b" />
-                <!-- Star on Trophy -->
-                <polygon points="40,25 43,32 51,32 45,37 47,44 40,40 33,44 35,37 29,32 37,32" fill="#fffbeb" />
+              <!-- Trophy -->
+              <g transform="translate(175, 105)">
+                <path d="M 16 18 C 0 18, 0 44, 18 46" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+                <path d="M 60 18 C 76 18, 76 44, 58 46" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+                <path d="M 14 12 H 62 V 36 C 62 53, 50 64, 38 64 C 26 64, 14 53, 14 36 Z" fill="url(#goldCup)" />
+                <rect x="33" y="64" width="10" height="20" fill="#d97706" />
+                <rect x="20" y="84" width="36" height="8" rx="3" fill="#b45309" />
+                <rect x="14" y="92" width="48" height="10" rx="4" fill="#1e293b" />
+                <polygon points="38,24 41,31 49,31 43,36 45,43 38,39 31,43 33,36 27,31 35,31" fill="#fffbeb" />
               </g>
 
-              <!-- Desk Surface -->
-              <rect x="20" y="232" width="490" height="18" rx="9" fill="url(#deskGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+              <!-- Study Desk -->
+              <rect x="15" y="218" width="470" height="18" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
 
-              <!-- Stack of Study Books -->
-              <g transform="translate(55, 168)">
-                <rect x="0" y="42" width="118" height="22" rx="5" fill="url(#blueBook)" />
-                <rect x="10" y="47" width="98" height="12" rx="2" fill="#eff6ff" opacity="0.25" />
-                <rect x="12" y="20" width="108" height="22" rx="5" fill="#10b981" />
-                <rect x="22" y="25" width="88" height="12" rx="2" fill="#ecfdf5" opacity="0.3" />
-                <rect x="6" y="0" width="96" height="20" rx="5" fill="#f59e0b" />
+              <!-- Stack of Books -->
+              <g transform="translate(45, 156)">
+                <rect x="0" y="40" width="112" height="22" rx="5" fill="#2563eb" />
+                <rect x="10" y="19" width="102" height="21" rx="5" fill="#10b981" />
+                <rect x="5" y="0" width="92" height="19" rx="5" fill="#f59e0b" />
               </g>
 
-              <!-- Open Notebook / PDF Sheet -->
-              <g transform="translate(210, 198)">
-                <path d="M 0 20 Q 45 8, 90 20 L 90 34 Q 45 22, 0 34 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-                <path d="M 90 20 Q 135 8, 180 20 L 180 34 Q 135 22, 90 34 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-                <line x1="16" y1="22" x2="72" y2="22" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
-                <line x1="106" y1="22" x2="162" y2="22" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
-              </g>
-
-              <!-- Floating Mini Cards: PDF & Mock -->
-              <g transform="translate(30, 62)">
-                <rect x="0" y="0" width="122" height="68" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
-                <rect x="12" y="14" width="32" height="38" rx="6" fill="#fee2e2" />
-                <text x="17" y="38" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#dc2626">PDF</text>
-                <rect x="52" y="18" width="54" height="7" rx="3.5" fill="#cbd5e1" />
-                <rect x="52" y="31" width="40" height="7" rx="3.5" fill="#e2e8f0" />
-                <rect x="52" y="44" width="48" height="6" rx="3" fill="#93c5fd" />
+              <!-- Floating PDF Badge Card -->
+              <g transform="translate(28, 52)">
+                <rect x="0" y="0" width="118" height="64" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+                <rect x="12" y="13" width="30" height="36" rx="6" fill="#fee2e2" />
+                <text x="16" y="35" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#dc2626">PDF</text>
+                <rect x="50" y="17" width="52" height="7" rx="3.5" fill="#cbd5e1" />
+                <rect x="50" y="30" width="38" height="7" rx="3.5" fill="#e2e8f0" />
+                <rect x="50" y="42" width="46" height="6" rx="3" fill="#93c5fd" />
               </g>
             </g>
           </svg>
 
-          <!-- User Custom Uploaded Banner Image (Hidden by default) -->
+          <!-- Custom Uploaded Hero Banner Image -->
           <img id="customHeroImg" src="" alt="Custom Study Banner" class="hidden absolute inset-0 w-full h-full object-cover" />
 
-          <!-- Subtle Light Gradient Scrim for Crisp Text Readability -->
+          <!-- Light Scrim for Crisp Text Contrast -->
           <div id="heroScrim" class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/15 sm:to-transparent"></div>
 
-          <!-- Top-Right Banner Image Upload / Reset Controls -->
+          <!-- Banner Corner Buttons -->
           <div class="absolute top-3.5 right-3.5 z-20 flex items-center gap-2">
-            <button id="resetBannerBtn" onclick="resetHeroBanner()" class="hidden px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 border border-slate-200 shadow-sm text-xs font-semibold transition cursor-pointer">
+            <button id="resetBannerBtn" onclick="resetHeroBanner()" class="hidden px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 border border-slate-200 shadow-sm text-xs font-semibold cursor-pointer transition">
               ↺ Reset
             </button>
-            <label class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-800 border border-slate-200 shadow-sm text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+            <label class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-800 border border-slate-200 shadow-sm text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition">
               <span>📷</span>
-              <span>Change Banner Image</span>
+              <span>Change Banner</span>
               <input type="file" id="heroBannerInput" accept="image/*" class="hidden" onchange="handleHeroBannerUpload(event)" />
             </label>
           </div>
 
-          <!-- Hero Text & Overall Progress Stats Overlay -->
+          <!-- Hero Text & Progress Overlay -->
           <div class="relative z-10 w-full p-5 sm:p-8 pt-14 sm:pt-8 max-w-2xl">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-[#2563eb] border border-blue-200 text-xs font-bold mb-3">
               🎯 SSC MTS Exam Preparation
             </span>
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              MTS Master — <span class="text-[#2563eb]">Padho PDF Se,</span> <span class="text-[#4f46e5]">Jeeto Mock Se</span>
+              SSC MTS Master — <span class="text-[#2563eb]">Read PDF,</span> <span class="text-[#4f46e5]">Practice Chapter-Wise Mock</span>
             </h1>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-lg leading-relaxed">
-              Revise crisp chapter-wise PDF notes first, then attempt exact SSC MTS pattern mocks with timer, accuracy tracking, and detailed solutions.
+              Study chapter notes or your own local PDFs directly inside the app, then test your speed and accuracy on exact SSC MTS pattern mocks.
             </p>
 
-            <!-- Overall Progress Pills -->
+            <!-- Summary Counters -->
             <div class="flex flex-wrap items-center gap-2.5 mt-4">
               <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 border border-slate-200 shadow-sm">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span class="text-xs text-slate-500 font-medium">PDFs Read:</span>
-                <span id="statPdfsRead" class="text-sm font-extrabold text-slate-900">0</span>
-              </div>
-              <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 border border-slate-200 shadow-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>
                 <span class="text-xs text-slate-500 font-medium">Mocks Done:</span>
                 <span id="statMocksDone" class="text-sm font-extrabold text-slate-900">0</span>
               </div>
               <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 border border-slate-200 shadow-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>
                 <span class="text-xs text-slate-500 font-medium">Total Chapters:</span>
                 <span id="statTotalChapters" class="text-sm font-extrabold text-slate-900">12</span>
               </div>
@@ -227,35 +176,27 @@
         </div>
       </section>
 
-      <!-- 4 SSC MTS SUBJECT TABS -->
+      <!-- 4 SUBJECT TABS -->
       <section aria-label="SSC MTS Subjects">
-        <div id="subjectTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <!-- Rendered dynamically -->
-        </div>
+        <div id="subjectTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- ACTIVE SUBJECT MARKING RULE BAR -->
-      <section id="subjectBanner" class="rounded-2xl bg-white border border-slate-200 shadow-sm px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-        <!-- Rendered dynamically -->
-      </section>
+      <section id="subjectBanner" class="rounded-2xl bg-white border border-slate-200 shadow-sm px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2"></section>
 
       <!-- CHAPTER CARDS LIST -->
-      <section id="chapterList" class="grid grid-cols-1 gap-4">
-        <!-- Rendered dynamically -->
-      </section>
+      <section id="chapterList" class="grid grid-cols-1 gap-4"></section>
 
     </main>
 
-    <!-- ==================== VIEW 2: MOCK TEST INTERFACE (LIGHT MODE) ==================== -->
+    <!-- ==================== VIEW 2: MOCK TEST INTERFACE ==================== -->
     <section id="quizView" class="hidden space-y-5">
 
-      <!-- Top Mock Test Header Bar -->
+      <!-- Mock Top Bar -->
       <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3 sticky top-[72px] z-30">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="quizSubjectBadge" class="text-[11px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200">
-              MATHS
-            </span>
+            <span id="quizSubjectBadge" class="text-[11px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200">MATHS</span>
             <span id="quizCounterBadge" class="text-xs font-semibold text-slate-500">Question 1 / 5</span>
             <span id="quizMarkingBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">+3 / 0</span>
           </div>
@@ -263,52 +204,48 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Countdown Timer -->
-          <div id="timerDisplay" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-mono font-bold text-sm sm:text-base flex items-center gap-1.5">
+          <div id="timerDisplay" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-mono font-bold text-sm sm:text-base">
             ⏱ 05:00
           </div>
-          <!-- Mobile Palette Toggle -->
-          <button onclick="toggleMobilePalette()" class="lg:hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+          <button onclick="toggleMobilePalette()" class="lg:hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
             🔢 Palette
           </button>
-          <!-- Submit Button -->
           <button onclick="confirmSubmitQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
             ✅ Submit
           </button>
-          <!-- Exit Button -->
           <button onclick="confirmExitQuiz()" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-slate-600 hover:text-rose-600 text-xs sm:text-sm font-semibold transition cursor-pointer">
             ✖ Exit
           </button>
         </div>
       </div>
 
-      <!-- 2-Column Layout: Question Card (Left) + Question Palette (Right) -->
+      <!-- 2-Column Layout: Question Card + Question Palette -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
 
-        <!-- Left / Main Question Card -->
+        <!-- Main Question Card -->
         <div class="lg:col-span-2 rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-7">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-5 border-b border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b border-slate-100">
             <span id="qCounter" class="text-xs font-bold uppercase tracking-wider text-[#2563eb]">Question 1 of 5</span>
-            <button onclick="clearCurrentAnswer()" class="text-xs font-semibold text-slate-500 hover:text-amber-600 underline underline-offset-4 transition cursor-pointer">
-              Clear Selection
-            </button>
+            <div class="flex items-center gap-2.5">
+              <button id="markReviewBtn" onclick="toggleMarkForReview()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition cursor-pointer">
+                🔖 Mark for Review
+              </button>
+              <button onclick="clearCurrentAnswer()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
+                Clear Response
+              </button>
+            </div>
           </div>
 
-          <p id="questionText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
-            <!-- Question text -->
-          </p>
+          <p id="questionText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6"></p>
 
-          <!-- 4 Options (A, B, C, D) -->
-          <div id="optionsBox" class="space-y-3 mb-7">
-            <!-- Rendered dynamically -->
-          </div>
+          <!-- 4 Options -->
+          <div id="optionsBox" class="space-y-3 mb-7"></div>
 
-          <!-- Bottom Navigation Buttons -->
+          <!-- Navigation Buttons -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
             <button id="prevBtn" onclick="changeQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-sm font-semibold transition cursor-pointer">
               ← Previous
             </button>
-
             <div class="flex items-center gap-2.5">
               <button id="nextBtn" onclick="changeQuestion(1)" class="px-5 py-2.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">
                 Save &amp; Next →
@@ -320,32 +257,29 @@
           </div>
         </div>
 
-        <!-- Right-Side Question Palette (Collapsible on Mobile) -->
+        <!-- Question Palette (Right on Desktop, Collapsible on Mobile) -->
         <aside id="palettePanel" class="hidden lg:block rounded-2xl bg-white border border-slate-200 shadow-sm p-5 lg:sticky lg:top-[168px]">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-slate-900">Question Palette</h3>
             <span id="paletteProgress" class="text-xs font-semibold text-slate-500">0/5 Answered</span>
           </div>
 
-          <!-- Legend -->
-          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 pb-3 mb-4 border-b border-slate-100">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-[#2563eb]"></span> Current</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-emerald-500"></span> Answered</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-md bg-slate-200 border border-slate-300"></span> Unanswered</span>
+          <!-- Color-Coded Legend -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 pb-3 mb-4 border-b border-slate-100">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 shrink-0"></span> Answered</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 shrink-0"></span> Not Answered</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 shrink-0"></span> Marked Review</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 shrink-0"></span> Not Visited</span>
           </div>
 
-          <!-- Number Buttons Grid -->
-          <div id="questionPalette" class="grid grid-cols-5 gap-2">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="questionPalette" class="grid grid-cols-5 gap-2"></div>
         </aside>
 
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: RESULT & SOLUTION ANALYSIS (LIGHT MODE) ==================== -->
+    <!-- ==================== VIEW 3: RESULT & ANALYSIS ==================== -->
     <section id="resultView" class="hidden space-y-6">
-      <!-- Score Summary Card -->
       <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-7">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-100">
           <div>
@@ -368,7 +302,7 @@
           </div>
         </div>
 
-        <!-- 5 Score Metric Cards -->
+        <!-- Score Metric Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5">
           <div class="col-span-2 sm:col-span-1 rounded-2xl bg-blue-50 border border-blue-200 p-4 text-center">
             <div id="resScore" class="text-2xl sm:text-3xl font-extrabold text-[#2563eb]">0</div>
@@ -393,105 +327,92 @@
         </div>
       </div>
 
-      <!-- Detailed Solution Review -->
+      <!-- Detailed Question-by-Question Review -->
       <div class="space-y-3">
-        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <span>📋</span> Detailed Solution Review
-        </h3>
-        <div id="reviewContainer" class="space-y-3">
-          <!-- Rendered dynamically -->
-        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">Detailed Solutions &amp; Review</h3>
+        <div id="reviewContainer" class="space-y-3"></div>
       </div>
     </section>
 
   </div>
 
-  <!-- ==================== MODAL 1: BUILT-IN LIGHT PDF VIEWER ==================== -->
+  <!-- ==================== MODAL 1: INLINE PDF VIEWER (PDF.JS CANVAS) ==================== -->
   <div id="pdfModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex flex-col p-2 sm:p-4">
-    <!-- Modal Header -->
-    <div class="max-w-5xl w-full mx-auto bg-white border border-slate-200 rounded-t-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+    <!-- Toolbar -->
+    <div class="max-w-5xl w-full mx-auto bg-white border border-slate-200 rounded-t-2xl px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-[#4f46e5] flex items-center justify-center text-base shrink-0">
-          📄
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-[#4f46e5] flex items-center justify-center text-base shrink-0">📄</div>
         <div class="min-w-0">
-          <h3 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">Chapter Revision Notes</h3>
-          <p id="pdfSourceLabel" class="text-[11px] text-slate-500">Built-in A4 Revision PDF</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="pdfModalTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">Chapter Notes</h3>
+            <span id="pdfPageCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#2563eb] border border-blue-200 whitespace-nowrap">
+              Page 1 / 1
+            </span>
+          </div>
+          <p id="pdfSourceLabel" class="text-[11px] text-slate-500 truncate">Built-in A4 Revision Notes</p>
         </div>
       </div>
 
-      <!-- Toolbar Buttons -->
+      <!-- Controls -->
       <div class="flex flex-wrap items-center gap-2">
         <!-- Zoom Controls -->
         <div id="pdfZoomControls" class="flex items-center bg-slate-100 border border-slate-200 rounded-xl overflow-hidden text-xs">
-          <button onclick="adjustPdfZoom(-10)" class="px-2.5 py-1.5 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer" title="Zoom Out">−</button>
+          <button onclick="adjustPdfZoom(-15)" class="px-2.5 py-1.5 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer" title="Zoom Out">−</button>
           <span id="pdfZoomLabel" class="px-2 py-1.5 text-slate-700 font-mono font-semibold">100%</span>
-          <button onclick="adjustPdfZoom(10)" class="px-2.5 py-1.5 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer" title="Zoom In">+</button>
+          <button onclick="adjustPdfZoom(15)" class="px-2.5 py-1.5 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer" title="Zoom In">+</button>
         </div>
 
-        <!-- Attach Real PDF Button -->
-        <button onclick="toggleQuickAttachBar()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
-          📎 Attach Real PDF
+        <!-- Direct Attach Local PDF Button -->
+        <label class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#4f46e5] text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+          📎 Attach Local PDF
+          <input type="file" id="inlineLocalPdfInput" accept=".pdf,application/pdf" class="hidden" onchange="handleInlineLocalPdf(event)" />
+        </label>
+
+        <!-- Reset to Built-in Notes -->
+        <button id="resetToBuiltInBtn" onclick="resetChapterPdfToBuiltIn()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+          ↺ Notes
         </button>
 
-        <!-- External Tab Link -->
-        <a id="pdfExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 transition">
-          ↗ New Tab
-        </a>
-
-        <!-- Jump Directly to Mock -->
+        <!-- Start Mock Now -->
         <button onclick="startMockFromPdf()" class="px-3.5 py-1.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
-          🚀 Start Mock Now →
+          Start Mock Now →
         </button>
 
-        <!-- Close Button -->
+        <!-- Close -->
         <button onclick="closePdfModal()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-bold transition cursor-pointer">
           ✖
         </button>
       </div>
     </div>
 
-    <!-- Collapsible Attach Real PDF Bar -->
-    <div id="quickAttachBar" class="hidden max-w-5xl w-full mx-auto bg-slate-50 border-x border-b border-slate-200 px-4 py-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 text-xs">
-      <div class="flex items-center gap-2">
-        <label class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#4f46e5] font-semibold cursor-pointer whitespace-nowrap">
-          📁 Choose Local .PDF
-          <input type="file" id="quickLocalPdfInput" accept="application/pdf" class="hidden" onchange="handleQuickLocalPdf(event)" />
-        </label>
-        <span class="text-slate-400 font-medium">or</span>
-      </div>
-      <div class="flex-1 flex gap-2">
-        <input type="url" id="quickDriveUrlInput" placeholder="Paste Google Drive PDF share link (https://drive.google.com/file/d/.../view)" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#2563eb]" />
-        <button onclick="handleQuickDrivePdf()" class="px-3.5 py-2 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white font-bold transition cursor-pointer whitespace-nowrap">
-          Load Link
-        </button>
-      </div>
-      <button id="resetToBuiltInBtn" onclick="resetChapterPdfToBuiltIn()" class="hidden px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold cursor-pointer whitespace-nowrap">
-        ↺ Built-in Notes
-      </button>
-    </div>
-
-    <!-- Modal Body: A4 Notes Sheet OR Embedded Real PDF Iframe -->
-    <div class="max-w-5xl w-full mx-auto flex-1 bg-slate-200/80 border-x border-b border-slate-200 rounded-b-2xl overflow-auto p-3 sm:p-6">
-      <!-- Built-in A4 Sheet -->
-      <div id="a4NotesContainer" class="mx-auto transition-all duration-200 origin-top" style="max-width: 794px;">
-        <div id="a4Paper" class="bg-white text-slate-900 rounded-xl shadow-lg p-6 sm:p-10 min-h-[70vh] border border-slate-200">
-          <!-- Rendered dynamically -->
-        </div>
+    <!-- Scrollable PDF Body -->
+    <div id="pdfViewerBody" class="relative max-w-5xl w-full mx-auto flex-1 bg-slate-200/80 border-x border-b border-slate-200 rounded-b-2xl overflow-auto p-3 sm:p-6">
+      <!-- Loading Indicator -->
+      <div id="pdfLoadingOverlay" class="hidden flex flex-col items-center justify-center py-20 gap-3 text-slate-700">
+        <div class="w-10 h-10 rounded-full border-4 border-blue-200 border-t-[#2563eb] animate-spin"></div>
+        <p id="pdfLoadingText" class="text-sm font-semibold">Rendering PDF pages inline...</p>
       </div>
 
-      <!-- Real PDF Iframe -->
-      <iframe id="realPdfFrame" class="hidden w-full h-full min-h-[75vh] rounded-xl bg-white border border-slate-200 shadow-sm" src=""></iframe>
+      <!-- PDF.js High-DPI Canvas Container (Never Triggers Download) -->
+      <div id="pdfCanvasContainer" class="hidden flex flex-col items-center gap-4 pb-6"></div>
+
+      <!-- Built-in A4 Revision Notes Sheet -->
+      <div id="a4NotesContainer" class="mx-auto transition-all duration-200" style="max-width: 794px;">
+        <div id="a4Paper" class="bg-white text-slate-900 rounded-xl shadow-lg p-6 sm:p-10 min-h-[70vh] border border-slate-200"></div>
+      </div>
+
+      <!-- Iframe ONLY for Google Drive /preview or Google Docs Viewer -->
+      <iframe id="externalPdfFrame" class="hidden w-full h-full min-h-[75vh] rounded-xl bg-white border border-slate-200 shadow-sm" src="" allow="autoplay"></iframe>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: ADD CUSTOM CHAPTER / ATTACH PDF ==================== -->
+  <!-- ==================== MODAL 2: ADD CHAPTER / PDF ==================== -->
   <div id="addChapterModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-xl my-auto">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <div>
-          <h3 class="text-lg font-bold text-slate-900">＋ Add Chapter &amp; PDF</h3>
-          <p class="text-xs text-slate-500">Add a new chapter with a local PDF or Google Drive link and optional JSON questions.</p>
+          <h3 class="text-lg font-bold text-slate-900">+ Add Chapter / PDF</h3>
+          <p class="text-xs text-slate-500">Attach a local .pdf (rendered inline via PDF.js) or Google Drive/URL link, plus optional JSON MCQs.</p>
         </div>
         <button onclick="closeAddChapterModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-800 cursor-pointer">✖</button>
       </div>
@@ -509,791 +430,343 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Chapter Title</label>
-            <input type="text" id="customTitle" required placeholder="e.g. Time & Work" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#2563eb] focus:bg-white" />
+            <input type="text" id="customTitle" required placeholder="e.g. Time &amp; Work" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#2563eb] focus:bg-white" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Time (Minutes)</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Duration (Min)</label>
             <input type="number" id="customTime" min="1" max="90" value="5" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#2563eb] focus:bg-white" />
           </div>
         </div>
 
-        <!-- PDF Upload / Drive Link -->
-        <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200/80 space-y-2.5">
-          <div class="text-xs font-bold text-[#2563eb]">📄 Attach Chapter PDF (Optional)</div>
+        <!-- PDF Source -->
+        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+          <div class="text-xs font-bold text-[#2563eb]">📄 Attach PDF (Inline Preview, No Download)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">Option A: Local .PDF File</label>
-              <input type="file" id="customLocalPdf" accept="application/pdf" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-100 file:text-[#2563eb] hover:file:bg-blue-200 cursor-pointer" />
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">Local .PDF File</label>
+              <input type="file" id="customLocalPdf" accept=".pdf,application/pdf" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-100 file:text-[#2563eb] hover:file:bg-blue-200 cursor-pointer" />
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">Option B: Google Drive Share Link</label>
-              <input type="url" id="customDriveUrl" placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#2563eb]" />
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">OR Google Drive / PDF URL</label>
+              <input type="url" id="customDriveUrl" placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-[#2563eb]" />
             </div>
           </div>
         </div>
 
-        <!-- Optional Custom JSON Questions -->
+        <!-- Optional JSON Questions -->
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-semibold text-slate-700">Custom Questions JSON (Optional)</label>
+            <label class="text-xs font-semibold text-slate-700">Questions JSON (Optional — defaults to sample MCQs if blank)</label>
             <button type="button" onclick="fillSampleJson()" class="text-xs font-semibold text-[#2563eb] hover:underline cursor-pointer">
-              Insert Sample Template
+              Insert Template
             </button>
           </div>
-          <textarea id="customQuestionsJson" rows="5" placeholder='Leave blank for PDF-only chapter, or paste JSON array of questions...' class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#2563eb] focus:bg-white"></textarea>
-          <p class="text-[11px] text-slate-500 mt-1">Tip: "ans" uses 0-based index (0 = A, 1 = B, 2 = C, 3 = D).</p>
+          <textarea id="customQuestionsJson" rows="4" placeholder='Leave blank to auto-add 3 practice MCQs, or paste JSON array...' class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#2563eb] focus:bg-white"></textarea>
         </div>
 
         <div class="flex justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeAddChapterModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold cursor-pointer">
-            Cancel
-          </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
-            Save Chapter
-          </button>
+          <button type="button" onclick="closeAddChapterModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">Save Chapter</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: CUSTOM CONFIRMATION DIALOG ==================== -->
+  <!-- ==================== MODAL 3: CONFIRM DIALOG ==================== -->
   <div id="confirmModal" class="hidden fixed inset-0 z-[100] bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-5 shadow-xl">
-      <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Confirm Action</h3>
-      <p id="confirmMessage" class="text-sm text-slate-600 mb-5 leading-relaxed">Are you sure?</p>
+      <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Confirm</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
       <div class="flex justify-end gap-2.5">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">
-          Cancel
-        </button>
-        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white text-sm font-bold shadow-sm cursor-pointer">
-          Confirm
-        </button>
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">Cancel</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-blue-700 text-white text-sm font-bold shadow-sm cursor-pointer">Confirm</button>
       </div>
     </div>
   </div>
 
   <script>
     /* =========================================================================
-       1. SSC MTS SUBJECT CONFIGURATION
+       1. PDF.JS WORKER CONFIGURATION & SUBJECT DEFINITIONS
        ========================================================================= */
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
     const SUBJECTS = [
-      {
-        id: 'maths',
-        name: 'Maths',
-        icon: '📐',
-        session: 'Session 1',
-        ruleText: '+3 Correct • No Negative',
-        negative: 0
-      },
-      {
-        id: 'reasoning',
-        name: 'Reasoning',
-        icon: '🧠',
-        session: 'Session 1',
-        ruleText: '+3 Correct • No Negative',
-        negative: 0
-      },
-      {
-        id: 'english',
-        name: 'English',
-        icon: '📘',
-        session: 'Session 2',
-        ruleText: '+3 Correct • -1 Negative',
-        negative: 1
-      },
-      {
-        id: 'gs',
-        name: 'General Awareness',
-        icon: '🌍',
-        session: 'Session 2',
-        ruleText: '+3 Correct • -1 Negative',
-        negative: 1
-      }
+      { id: 'maths', name: 'Maths', icon: '📐', session: 'Session 1', ruleText: '+3 / 0 (No Negative)', negative: 0 },
+      { id: 'reasoning', name: 'Reasoning', icon: '🧠', session: 'Session 1', ruleText: '+3 / 0 (No Negative)', negative: 0 },
+      { id: 'english', name: 'English', icon: '📘', session: 'Session 2', ruleText: '+3 / -1 Negative', negative: 1 },
+      { id: 'gs', name: 'General Awareness', icon: '🌍', session: 'Session 2', ruleText: '+3 / -1 Negative', negative: 1 }
     ];
 
     /* =========================================================================
-       2. PRE-LOADED SSC MTS CHAPTERS (3 PER SUBJECT = 12 CHAPTERS TOTAL)
+       2. PRE-LOADED SSC MTS DATA (3 CHAPTERS x 4 SUBJECTS = 12 CHAPTERS, 5 MCQs EACH)
        ========================================================================= */
     const DEFAULT_DATA = {
       maths: [
         {
-          id: 'math_ch1',
-          title: 'Percentage (प्रतिशत)',
-          timeMinutes: 6,
-          pdfUrl: '',
+          id: 'math_ch1', title: 'Percentage (प्रतिशत)', timeMinutes: 6, pdfUrl: '',
           notes: {
-            subtitle: 'SSC MTS Quantitative Aptitude • High-Weightage Chapter',
-            summary: 'Percentage is the backbone of Arithmetic. Memorizing fraction-to-percentage values helps solve SSC MTS questions in under 20 seconds.',
-            sections: [
-              {
-                heading: '1. Essential Fraction to Percentage Table',
-                points: [
-                  '1/2 = 50%  |  1/3 = 33.33%  |  1/4 = 25%  |  1/5 = 20%',
-                  '1/6 = 16.67%  |  1/7 = 14.28%  |  1/8 = 12.5%  |  1/9 = 11.11%',
-                  '1/11 = 9.09%  |  1/12 = 8.33%  |  3/8 = 37.5%  |  5/8 = 62.5%'
-                ]
-              },
-              {
-                heading: '2. Golden Short-Trick Formulas',
-                points: [
-                  'Successive Percentage Change: Net % = x + y + (xy / 100)',
-                  'If Price increases by R%, Consumption reduction for constant expenditure = [R / (100 + R)] × 100%',
-                  'If A is R% less than B, then B is [R / (100 - R)] × 100% more than A.'
-                ]
-              }
+            subtitle: 'SSC MTS Quantitative Aptitude • High-Weightage',
+            summary: 'Memorize standard fraction-to-percentage values to solve SSC MTS arithmetic problems in under 20 seconds.',
+            points: [
+              'Fractions: 1/2=50%, 1/3=33.33%, 1/4=25%, 1/5=20%, 1/6=16.67%, 1/7=14.28%, 1/8=12.5%, 1/9=11.11%.',
+              'Successive % Change: Net % = x + y + (xy / 100).',
+              'Price up by R% ⇒ Consumption cut = [R / (100 + R)] × 100%.',
+              'If A is R% less than B ⇒ B is [R / (100 - R)] × 100% more than A.'
             ]
           },
           questions: [
-            {
-              q: 'If 25% of a number is 75, then what is 40% of that same number?',
-              options: ['100', '120', '140', '150'],
-              ans: 1,
-              exp: '25% = 75 ⇒ 1% = 3 ⇒ 40% = 40 × 3 = 120.'
-            },
-            {
-              q: 'The price of sugar increases by 25%. By what percentage should a family reduce its consumption so that expenditure remains unchanged?',
-              options: ['15%', '20%', '25%', '30%'],
-              ans: 1,
-              exp: 'Short Trick: [R / (100 + R)] × 100 = (25 / 125) × 100 = 20%.'
-            },
-            {
-              q: 'A number is first increased by 10% and then decreased by 10%. What is the net percentage change?',
-              options: ['No change', '1% increase', '1% decrease', '2% decrease'],
-              ans: 2,
-              exp: 'Same x% increase and decrease always gives -(x²/100)% = -(100/100)% = 1% decrease.'
-            },
-            {
-              q: 'In an exam, a student needs 36% marks to pass. Ravi gets 190 marks and fails by 26 marks. Find the maximum marks.',
-              options: ['500', '550', '600', '650'],
-              ans: 2,
-              exp: 'Passing marks = 190 + 26 = 216. 36% = 216 ⇒ 1% = 6 ⇒ 100% = 600 marks.'
-            },
-            {
-              q: 'If A’s salary is 20% less than B’s salary, then by what percentage is B’s salary more than A’s?',
-              options: ['20%', '25%', '16.67%', '30%'],
-              ans: 1,
-              exp: 'Short Trick: [R / (100 - R)] × 100 = (20 / 80) × 100 = 25%.'
-            }
+            { q: 'If 25% of a number is 75, what is 40% of that number?', options: ['100', '120', '140', '150'], ans: 1, exp: '25% = 75 ⇒ 1% = 3 ⇒ 40% = 120.' },
+            { q: 'Sugar price rises by 25%. By what % must consumption be reduced to keep expenditure constant?', options: ['15%', '20%', '25%', '30%'], ans: 1, exp: '[25 / (100 + 25)] × 100 = 20%.' },
+            { q: 'A number is increased by 10% and then decreased by 10%. Net change is:', options: ['No change', '1% increase', '1% decrease', '2% decrease'], ans: 2, exp: 'Net change = -(10² / 100)% = 1% decrease.' },
+            { q: 'A student needs 36% to pass. He gets 190 marks and fails by 26 marks. Find max marks.', options: ['500', '550', '600', '650'], ans: 2, exp: '36% = 190 + 26 = 216 ⇒ 1% = 6 ⇒ 100% = 600.' },
+            { q: 'If A is 20% less than B, by what % is B more than A?', options: ['20%', '25%', '16.67%', '30%'], ans: 1, exp: '[20 / (100 - 20)] × 100 = 25%.' }
           ]
         },
         {
-          id: 'math_ch2',
-          title: 'Profit & Loss (लाभ और हानि)',
-          timeMinutes: 6,
-          pdfUrl: '',
+          id: 'math_ch2', title: 'Profit & Loss (लाभ और हानि)', timeMinutes: 6, pdfUrl: '',
           notes: {
-            subtitle: 'SSC MTS Quantitative Aptitude • 2–3 Guaranteed Questions',
-            summary: 'Profit or Loss is always calculated on Cost Price (CP), whereas Discount is always calculated on Marked Price (MP).',
-            sections: [
-              {
-                heading: '1. Core Formulas',
-                points: [
-                  'Profit % = [(SP - CP) / CP] × 100  |  Loss % = [(CP - SP) / CP] × 100',
-                  'CP / MP Ratio Formula: CP / MP = (100 - Discount%) / (100 + Profit%)'
-                ]
-              },
-              {
-                heading: '2. High-Frequency Exam Tricks',
-                points: [
-                  'If CP of x articles = SP of y articles ⇒ Profit/Loss % = [(x - y) / y] × 100.',
-                  'Single Equivalent Discount for d1% and d2% = d1 + d2 - (d1 × d2)/100.'
-                ]
-              }
+            subtitle: 'SSC MTS Quantitative Aptitude • 2–3 Guaranteed Qs',
+            summary: 'Profit/Loss is always calculated on Cost Price (CP), and Discount is always calculated on Marked Price (MP).',
+            points: [
+              'Profit% = [(SP - CP) / CP] × 100 | Loss% = [(CP - SP) / CP] × 100.',
+              'CP / MP = (100 - Discount%) / (100 + Profit%).',
+              'If CP of x items = SP of y items ⇒ Profit/Loss% = [(x - y) / y] × 100.',
+              'Equivalent discount of d1% and d2% = d1 + d2 - (d1 × d2)/100.'
             ]
           },
           questions: [
-            {
-              q: 'An article is bought for ₹800 and sold for ₹960. Find the profit percentage.',
-              options: ['15%', '18%', '20%', '25%'],
-              ans: 2,
-              exp: 'Profit = 960 - 800 = ₹160. Profit% = (160 / 800) × 100 = 20%.'
-            },
-            {
-              q: 'The cost price of 15 articles is equal to the selling price of 12 articles. Find the profit percentage.',
-              options: ['20%', '25%', '30%', '15%'],
-              ans: 1,
-              exp: 'Short Trick: [(15 - 12) / 12] × 100 = (3 / 12) × 100 = 25%.'
-            },
-            {
-              q: 'What is the single equivalent discount for two successive discounts of 20% and 10%?',
-              options: ['30%', '28%', '25%', '32%'],
-              ans: 1,
-              exp: 'Equivalent Discount = 20 + 10 - (20 × 10)/100 = 30 - 2 = 28%.'
-            },
-            {
-              q: 'By selling a fan for ₹1,140, a shopkeeper incurs a loss of 5%. At what price should he sell it to gain 5%?',
-              options: ['₹1,200', '₹1,240', '₹1,260', '₹1,300'],
-              ans: 2,
-              exp: '95% = 1140 ⇒ 1% = 12 ⇒ 105% = 105 × 12 = ₹1,260.'
-            },
-            {
-              q: 'A shopkeeper allows 10% discount on MP and still earns 20% profit. If CP is ₹450, find the Marked Price.',
-              options: ['₹550', '₹580', '₹600', '₹620'],
-              ans: 2,
-              exp: 'CP / MP = (100 - 10) / (100 + 20) = 90/120 = 3/4. 3 units = 450 ⇒ 4 units = ₹600.'
-            }
+            { q: 'An item is bought for ₹800 and sold for ₹960. Find the profit %.', options: ['15%', '18%', '20%', '25%'], ans: 2, exp: 'Profit = 160; Profit% = (160/800)×100 = 20%.' },
+            { q: 'CP of 15 articles equals SP of 12 articles. Find profit %.', options: ['20%', '25%', '30%', '15%'], ans: 1, exp: '[(15 - 12) / 12] × 100 = 25%.' },
+            { q: 'Single equivalent discount for 20% and 10% successive discounts is:', options: ['30%', '28%', '25%', '32%'], ans: 1, exp: '20 + 10 - (20×10)/100 = 28%.' },
+            { q: 'Selling a fan for ₹1,140 gives 5% loss. For 5% gain, sell it at:', options: ['₹1,200', '₹1,240', '₹1,260', '₹1,300'], ans: 2, exp: '95% = 1140 ⇒ 1% = 12 ⇒ 105% = ₹1,260.' },
+            { q: '10% discount still gives 20% profit. If CP = ₹450, find MP.', options: ['₹550', '₹580', '₹600', '₹620'], ans: 2, exp: 'CP/MP = 90/120 = 3/4. 3 units = 450 ⇒ MP = ₹600.' }
           ]
         },
         {
-          id: 'math_ch3',
-          title: 'Ratio & Proportion (अनुपात एवं समानुपात)',
-          timeMinutes: 6,
-          pdfUrl: '',
+          id: 'math_ch3', title: 'Ratio & Proportion (अनुपात एवं समानुपात)', timeMinutes: 6, pdfUrl: '',
           notes: {
-            subtitle: 'SSC MTS Quantitative Aptitude • Fast & Scoring',
-            summary: 'Mastering Mean, Third, and Fourth Proportion formulas secures easy marks in every SSC MTS shift.',
-            sections: [
-              {
-                heading: '1. Four Standard Proportions',
-                points: [
-                  'Mean Proportional between a and b = √(a × b)',
-                  'Third Proportional to a and b = b² / a',
-                  'Fourth Proportional to a, b, c = (b × c) / a'
-                ]
-              },
-              {
-                heading: '2. Merging Ratios (A:B and B:C)',
-                points: [
-                  'Make the common variable B equal using LCM. Example: A:B = 2:3, B:C = 4:5 ⇒ A:B:C = 8:12:15.'
-                ]
-              }
+            subtitle: 'SSC MTS Quantitative Aptitude • Quick Scoring',
+            summary: 'Direct formula questions on Mean, Third, and Fourth Proportion appear in almost every SSC MTS shift.',
+            points: [
+              'Mean Proportional of a and b = √(a × b).',
+              'Third Proportional to a and b = b² / a.',
+              'Fourth Proportional to a, b, c = (b × c) / a.',
+              'To merge A:B and B:C, equalize B using LCM.'
             ]
           },
           questions: [
-            {
-              q: 'If A : B = 2 : 3 and B : C = 4 : 5, then what is A : B : C?',
-              options: ['8 : 12 : 15', '6 : 12 : 15', '8 : 10 : 15', '4 : 6 : 15'],
-              ans: 0,
-              exp: 'Make B common (LCM of 3 and 4 is 12): A:B = 8:12, B:C = 12:15 ⇒ A:B:C = 8:12:15.'
-            },
-            {
-              q: 'Find the mean proportional between 9 and 16.',
-              options: ['10', '12', '14', '15'],
-              ans: 1,
-              exp: 'Mean Proportional = √(a × b) = √(9 × 16) = √144 = 12.'
-            },
-            {
-              q: 'Find the fourth proportional to 4, 8, and 12.',
-              options: ['18', '20', '24', '28'],
-              ans: 2,
-              exp: 'Fourth Proportional = (b × c) / a = (8 × 12) / 4 = 24.'
-            },
-            {
-              q: 'A sum of ₹1,400 is divided among A, B, and C in the ratio 2 : 3 : 5. What is B’s share?',
-              options: ['₹280', '₹420', '₹560', '₹700'],
-              ans: 1,
-              exp: 'Total parts = 10. 1 part = 1400/10 = 140. B’s share = 3 × 140 = ₹420.'
-            },
-            {
-              q: 'Find the third proportional to 6 and 12.',
-              options: ['18', '20', '24', '36'],
-              ans: 2,
-              exp: 'Third Proportional = b² / a = (12 × 12) / 6 = 24.'
-            }
+            { q: 'If A : B = 2 : 3 and B : C = 4 : 5, then A : B : C is:', options: ['8:12:15', '6:12:15', '8:10:15', '4:6:15'], ans: 0, exp: 'LCM(3,4)=12 ⇒ A:B=8:12, B:C=12:15 ⇒ 8:12:15.' },
+            { q: 'Find the mean proportional between 9 and 16.', options: ['10', '12', '14', '15'], ans: 1, exp: '√(9 × 16) = √144 = 12.' },
+            { q: 'Find the fourth proportional to 4, 8, and 12.', options: ['18', '20', '24', '28'], ans: 2, exp: '(8 × 12) / 4 = 24.' },
+            { q: '₹1,400 is divided among A, B, C in ratio 2:3:5. Find B’s share.', options: ['₹280', '₹420', '₹560', '₹700'], ans: 1, exp: '10 parts = 1400 ⇒ 1 part = 140 ⇒ B = 3×140 = ₹420.' },
+            { q: 'Find the third proportional to 6 and 12.', options: ['18', '20', '24', '36'], ans: 2, exp: 'b² / a = 144 / 6 = 24.' }
           ]
         }
       ],
 
       reasoning: [
         {
-          id: 'reas_ch1',
-          title: 'Number Series (संख्या श्रृंखला)',
-          timeMinutes: 5,
-          pdfUrl: '',
+          id: 'reas_ch1', title: 'Number Series (संख्या श्रृंखला)', timeMinutes: 5, pdfUrl: '',
           notes: {
-            subtitle: 'SSC MTS General Intelligence • Pattern Recognition',
-            summary: 'Always check differences first. If numbers jump quickly, look for multiplication, squares, or cubes.',
-            sections: [
-              {
-                heading: '1. 5-Step SSC Pattern Checklist',
-                points: [
-                  'Step 1: Prime Numbers (2, 3, 5, 7, 11, 13, 17, 19...)',
-                  'Step 2: Difference / Double Difference (Step Form)',
-                  'Step 3: Squares (n², n² ± 1) and Cubes (n³, n³ ± 1)',
-                  'Step 4: Multiplication + Addition (×2+1, ×2-1, ×3+2)'
-                ]
-              }
+            subtitle: 'SSC MTS Reasoning • Pattern Recognition',
+            summary: 'Check differences first; if numbers grow fast, test multiplication, squares, or cubes.',
+            points: [
+              'Check Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23.',
+              'Check Step-form (difference of differences).',
+              'Check Squares (n², n²±1) and Cubes (n³, n³±1).',
+              'Check Multiplication patterns: ×2+1, ×2-1, ×3+2.'
             ]
           },
           questions: [
-            {
-              q: 'Find the next number in the series: 5, 11, 23, 47, 95, ?',
-              options: ['185', '190', '191', '193'],
-              ans: 2,
-              exp: 'Pattern is (×2 + 1): 5×2+1=11, 11×2+1=23, 47×2+1=95, 95×2+1 = 191.'
-            },
-            {
-              q: 'Find the missing term: 4, 9, 25, 49, 121, ?',
-              options: ['144', '169', '196', '225'],
-              ans: 1,
-              exp: 'Squares of consecutive prime numbers: 2², 3², 5², 7², 11², next is 13² = 169.'
-            },
-            {
-              q: 'Complete the series: 7, 10, 15, 22, 31, ?',
-              options: ['40', '42', '44', '45'],
-              ans: 1,
-              exp: 'Differences are consecutive odd numbers: +3, +5, +7, +9, next +11 ⇒ 31 + 11 = 42.'
-            },
-            {
-              q: 'Find the next term: 2, 9, 28, 65, 126, ?',
-              options: ['215', '216', '217', '220'],
-              ans: 2,
-              exp: 'Pattern is n³ + 1: 1³+1=2, 2³+1=9, 3³+1=28, 4³+1=65, 5³+1=126, next 6³+1 = 217.'
-            },
-            {
-              q: 'Find the missing number: 3, 15, 35, 63, 99, ?',
-              options: ['135', '143', '145', '150'],
-              ans: 1,
-              exp: 'Pattern is (even)² - 1: 2²-1=3, 4²-1=15, 6²-1=35, 8²-1=63, 10²-1=99, next 12²-1 = 143.'
-            }
+            { q: 'Next term in: 5, 11, 23, 47, 95, ?', options: ['185', '190', '191', '193'], ans: 2, exp: 'Pattern ×2 + 1: 95 × 2 + 1 = 191.' },
+            { q: 'Missing term: 4, 9, 25, 49, 121, ?', options: ['144', '169', '196', '225'], ans: 1, exp: 'Squares of prime numbers: 2², 3², 5², 7², 11², 13² = 169.' },
+            { q: 'Complete: 7, 10, 15, 22, 31, ?', options: ['40', '42', '44', '45'], ans: 1, exp: 'Differences +3, +5, +7, +9, +11 ⇒ 31 + 11 = 42.' },
+            { q: 'Next term: 2, 9, 28, 65, 126, ?', options: ['215', '216', '217', '220'], ans: 2, exp: 'n³ + 1: 6³ + 1 = 217.' },
+            { q: 'Missing number: 3, 15, 35, 63, 99, ?', options: ['135', '143', '145', '150'], ans: 1, exp: 'Even² - 1: 12² - 1 = 143.' }
           ]
         },
         {
-          id: 'reas_ch2',
-          title: 'Coding-Decoding (कोडिंग-डिकोडिंग)',
-          timeMinutes: 5,
-          pdfUrl: '',
+          id: 'reas_ch2', title: 'Coding-Decoding (कोडिंग-डिकोडिंग)', timeMinutes: 5, pdfUrl: '',
           notes: {
-            subtitle: 'SSC MTS General Intelligence • 2–3 Easy Questions',
-            summary: 'Know letter place values (A=1 to Z=26) and opposite letter pairs (sum = 27) by heart.',
-            sections: [
-              {
-                heading: '1. EJOTY & Opposite Pairs',
-                points: [
-                  'E=5, J=10, O=15, T=20, Y=25',
-                  'Opposite Letter Pairs (Sum 27): A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N'
-                ]
-              }
+            subtitle: 'SSC MTS Reasoning • 2–3 Easy Marks',
+            summary: 'Memorize letter positions (A=1 to Z=26) and opposite pairs (sum = 27) for instant solving.',
+            points: [
+              'EJOTY Anchor: E=5, J=10, O=15, T=20, Y=25.',
+              'Opposite Pairs (Sum 27): A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N.',
+              'Check +1/-1/+2/-2 letter shifts and reverse order.'
             ]
           },
           questions: [
-            {
-              q: 'In a code language, "CAT" is written as "24" and "DOG" is written as "26". How will "BAT" be written?',
-              options: ['21', '22', '23', '25'],
-              ans: 2,
-              exp: 'Sum of place values: C(3)+A(1)+T(20) = 24. Similarly, B(2)+A(1)+T(20) = 23.'
-            },
-            {
-              q: 'If "MIND" is coded as "KGLB", how will "ARGUE" be coded?',
-              options: ['YPESC', 'YQESC', 'YPETC', 'ZPESC'],
-              ans: 0,
-              exp: 'Each letter shifts -2 backward: A(-2)=Y, R(-2)=P, G(-2)=E, U(-2)=S, E(-2)=C ⇒ YPESC.'
-            },
-            {
-              q: 'If "KING" is written as "PRMT", how is "RAIN" written in that code?',
-              options: ['IZRM', 'IZQM', 'JZRM', 'IYRM'],
-              ans: 0,
-              exp: 'Opposite letters pair (sum 27): R↔I, A↔Z, I↔R, N↔M ⇒ IZRM.'
-            },
-            {
-              q: 'If "ROSE" is coded as "6821" and "CHAIR" as "73456", what is the code for "SEARCH"?',
-              options: ['214673', '214763', '216473', '241673'],
-              ans: 0,
-              exp: 'Direct substitution: S=2, E=1, A=4, R=6, C=7, H=3 ⇒ 214673.'
-            },
-            {
-              q: 'If "WATER" is called "FOOD", "FOOD" is called "TREE", and "TREE" is called "SKY", where do fruits grow?',
-              options: ['FOOD', 'TREE', 'SKY', 'WATER'],
-              ans: 2,
-              exp: 'Fruits grow on a TREE, and TREE is called SKY.'
-            }
+            { q: 'If CAT = 24 and DOG = 26, then BAT = ?', options: ['21', '22', '23', '25'], ans: 2, exp: 'Sum of positions: B(2)+A(1)+T(20) = 23.' },
+            { q: 'If MIND is coded as KGLB, how is ARGUE coded?', options: ['YPESC', 'YQESC', 'YPETC', 'ZPESC'], ans: 0, exp: 'Each letter shifts -2 ⇒ YPESC.' },
+            { q: 'If KING is written as PRMT, then RAIN is:', options: ['IZRM', 'IZQM', 'JZRM', 'IYRM'], ans: 0, exp: 'Opposite letters: R↔I, A↔Z, I↔R, N↔M ⇒ IZRM.' },
+            { q: 'If ROSE = 6821 and CHAIR = 73456, code for SEARCH is:', options: ['214673', '214763', '216473', '241673'], ans: 0, exp: 'Direct substitution: S=2, E=1, A=4, R=6, C=7, H=3.' },
+            { q: 'If WATER is FOOD, FOOD is TREE, TREE is SKY, where do fruits grow?', options: ['FOOD', 'TREE', 'SKY', 'WATER'], ans: 2, exp: 'Fruits grow on TREE, and TREE is called SKY.' }
           ]
         },
         {
-          id: 'reas_ch3',
-          title: 'Analogy (सादृश्यता)',
-          timeMinutes: 5,
-          pdfUrl: '',
+          id: 'reas_ch3', title: 'Analogy (सादृश्यता)', timeMinutes: 5, pdfUrl: '',
           notes: {
-            subtitle: 'SSC MTS General Intelligence • Word & Number Analogy',
-            summary: 'Analogy tests your ability to identify the exact relationship between the first pair and apply it to the second pair.',
-            sections: [
-              {
-                heading: '1. Common Analogy Relationships',
-                points: [
-                  'Country – Capital / Currency (e.g., Japan : Yen :: India : Rupee)',
-                  'Instrument – Measurement (e.g., Thermometer : Temperature :: Barometer : Pressure)',
-                  'Number Analogy: Check n², n³, n²+n, or digit-sum relations.'
-                ]
-              }
+            subtitle: 'SSC MTS Reasoning • Word & Number Analogy',
+            summary: 'Identify the exact relationship in the first pair and apply it identically to the second pair.',
+            points: [
+              'Instruments & Measurements (e.g., Barometer : Pressure).',
+              'Studies & Subjects (e.g., Cardiology : Heart, Nephrology : Kidney).',
+              'Number Analogy: Check n², n³, n(n+1), or prime gaps.'
             ]
           },
           questions: [
-            {
-              q: 'Thermometer : Temperature :: Barometer : ?',
-              options: ['Humidity', 'Pressure', 'Wind Speed', 'Earthquake'],
-              ans: 1,
-              exp: 'Thermometer measures Temperature; Barometer measures Atmospheric Pressure.'
-            },
-            {
-              q: '6 : 42 :: 9 : ?',
-              options: ['81', '90', '72', '99'],
-              ans: 1,
-              exp: 'Pattern is n : n(n + 1). 6 × 7 = 42, so 9 × 10 = 90.'
-            },
-            {
-              q: 'Doctor : Hospital :: Lawyer : ?',
-              options: ['School', 'Court', 'Parliament', 'Police Station'],
-              ans: 1,
-              exp: 'A Doctor works in a Hospital; similarly, a Lawyer practices in a Court.'
-            },
-            {
-              q: '12 : 144 :: 15 : ?',
-              options: ['215', '225', '240', '256'],
-              ans: 1,
-              exp: 'Pattern is n : n². 12² = 144, therefore 15² = 225.'
-            },
-            {
-              q: 'Cardiology : Heart :: Nephrology : ?',
-              options: ['Brain', 'Lungs', 'Kidney', 'Liver'],
-              ans: 2,
-              exp: 'Cardiology is the study of the Heart; Nephrology is the study of the Kidney.'
-            }
+            { q: 'Thermometer : Temperature :: Barometer : ?', options: ['Humidity', 'Pressure', 'Wind', 'Rain'], ans: 1, exp: 'Barometer measures atmospheric Pressure.' },
+            { q: '6 : 42 :: 9 : ?', options: ['81', '90', '72', '99'], ans: 1, exp: 'n : n(n+1) ⇒ 9 × 10 = 90.' },
+            { q: 'Doctor : Hospital :: Lawyer : ?', options: ['School', 'Court', 'Bank', 'Office'], ans: 1, exp: 'A Lawyer works in a Court.' },
+            { q: '12 : 144 :: 15 : ?', options: ['215', '225', '240', '256'], ans: 1, exp: '15² = 225.' },
+            { q: 'Cardiology : Heart :: Nephrology : ?', options: ['Brain', 'Lungs', 'Kidney', 'Liver'], ans: 2, exp: 'Nephrology is the study of the Kidney.' }
           ]
         }
       ],
 
       english: [
         {
-          id: 'eng_ch1',
-          title: 'Error Spotting (Grammar Rules)',
-          timeMinutes: 5,
-          pdfUrl: '',
-          notes: {
-            subtitle: 'SSC MTS Session 2 (+3 / -1 Negative) • Must-Master Grammar',
-            summary: '80% of SSC MTS Error Spotting questions come from Subject-Verb Agreement, Prepositions, and Conditional Sentences.',
-            sections: [
-              {
-                heading: '1. Top 5 Repeated SSC Grammar Rules',
-                points: [
-                  'Each / Every / Either / Neither / One of the + Plural Noun + SINGULAR Verb.',
-                  'Prefer / Senior / Junior / Superior / Inferior always take "TO" (never "than").',
-                  'Hardly / Scarcely is followed by "when"; No sooner is followed by "than".',
-                  'With "since" and "for" + time duration, use Present/Past Perfect Continuous tense.',
-                  'Information, Furniture, Scenery, Luggage are uncountable (no plural "-s").'
-                ]
-              }
-            ]
-          },
-          questions: [
-            {
-              q: 'Identify the grammatical error: "One of my friend (A) / lives in (B) / New Delhi. (C) / No error (D)"',
-              options: ['One of my friend', 'lives in', 'New Delhi', 'No error'],
-              ans: 0,
-              exp: '"One of" is always followed by a PLURAL noun: "One of my friends lives in New Delhi."'
-            },
-            {
-              q: 'Identify the error: "She is senior (A) / than me (B) / by two years. (C) / No error (D)"',
-              options: ['She is senior', 'than me', 'by two years', 'No error'],
-              ans: 1,
-              exp: 'Adjectives ending in -ior (senior, junior, superior, prefer) take "to", not "than". Correct: "senior to me".'
-            },
-            {
-              q: 'Identify the error: "No sooner did the bell ring (A) / when the students (B) / ran out of the class. (C) / No error (D)"',
-              options: ['No sooner did the bell ring', 'when the students', 'ran out of the class', 'No error'],
-              ans: 1,
-              exp: '"No sooner" is always paired with "than", not "when". Correct: "than the students".'
-            },
-            {
-              q: 'Identify the error: "He has bought (A) / many new furnitures (B) / for his house. (C) / No error (D)"',
-              options: ['He has bought', 'many new furnitures', 'for his house', 'No error'],
-              ans: 1,
-              exp: '"Furniture" is an uncountable noun and does not have a plural form. Use "much new furniture" or "pieces of furniture".'
-            },
-            {
-              q: 'Identify the error: "Neither Ravi nor his friends (A) / was present (B) / at the meeting. (C) / No error (D)"',
-              options: ['Neither Ravi nor his friends', 'was present', 'at the meeting', 'No error'],
-              ans: 1,
-              exp: 'With "Neither...nor", the verb agrees with the nearest subject ("friends" = plural). Correct: "were present".'
-            }
-          ]
-        },
-        {
-          id: 'eng_ch2',
-          title: 'Idioms & Phrases (PYQ Classics)',
-          timeMinutes: 5,
-          pdfUrl: '',
-          notes: {
-            subtitle: 'SSC MTS Session 2 • Fast & High-Accuracy Topic',
-            summary: 'SSC frequently repeats classic idioms directly from previous years. Revise these 10 high-probability idioms.',
-            sections: [
-              {
-                heading: '1. High-Frequency SSC MTS Idioms',
-                points: [
-                  'Break the ice — Initiate a friendly conversation in an awkward situation.',
-                  'Once in a blue moon — Very rarely.',
-                  'Spill the beans — Reveal a secret accidentally.',
-                  'At the eleventh hour — At the very last moment.',
-                  'Bite the bullet — Face a difficult situation bravely.'
-                ]
-              }
-            ]
-          },
-          questions: [
-            {
-              q: 'Select the meaning of the idiom: "Once in a blue moon"',
-              options: ['Every month', 'Very rarely', 'At midnight', 'Very frequently'],
-              ans: 1,
-              exp: '"Once in a blue moon" means something that happens very rarely.'
-            },
-            {
-              q: 'Select the meaning of the idiom: "Spill the beans"',
-              options: ['Waste food', 'Reveal a secret', 'Create a mess', 'Work very hard'],
-              ans: 1,
-              exp: '"Spill the beans" means to disclose confidential or secret information.'
-            },
-            {
-              q: 'Select the meaning of the idiom: "At the eleventh hour"',
-              options: ['Early morning', 'At the last possible moment', 'Eleven o’clock sharp', 'Too late to act'],
-              ans: 1,
-              exp: '"At the eleventh hour" means just before the deadline or at the very last moment.'
-            },
-            {
-              q: 'Select the meaning of the idiom: "Break the ice"',
-              options: ['Start a fight', 'Initiate a friendly conversation', 'Feel very cold', 'End a friendship'],
-              ans: 1,
-              exp: '"Break the ice" means to relieve tension and start a conversation.'
-            },
-            {
-              q: 'Select the meaning of the idiom: "A piece of cake"',
-              options: ['A sweet dish', 'A very easy task', 'A small share', 'A celebration'],
-              ans: 1,
-              exp: '"A piece of cake" refers to a task that is very easy to do.'
-            }
-          ]
-        },
-        {
-          id: 'eng_ch3',
-          title: 'Synonyms & Antonyms (PYQ Vocab)',
-          timeMinutes: 5,
-          pdfUrl: '',
+          id: 'eng_ch1', title: 'Error Spotting (Grammar Rules)', timeMinutes: 5, pdfUrl: '',
           notes: {
             subtitle: 'SSC MTS Session 2 (+3 / -1 Negative)',
-            summary: 'Always check the positive/negative tone of the word to eliminate wrong options and avoid -1 negative marking.',
-            sections: [
-              {
-                heading: '1. Most Repeated Vocabulary',
-                points: [
-                  'DILIGENT (मेहनती) — Syn: Industrious, Assiduous | Ant: Lazy, Indolent',
-                  'BENEVOLENT (दयालु) — Syn: Kind, Generous | Ant: Malevolent, Cruel',
-                  'EPHEMERAL (क्षणिक) — Syn: Transient, Short-lived | Ant: Eternal, Permanent',
-                  'ABUNDANT (प्रचुर) — Syn: Plentiful, Ample | Ant: Scarce, Meagre',
-                  'CANDID (स्पष्टवादी) — Syn: Frank, Honest | Ant: Devious, Secretive'
-                ]
-              }
+            summary: 'Most SSC MTS grammar questions repeat Subject-Verb Agreement, Prepositions, and Conjunction pairs.',
+            points: [
+              'One of / Each of / Neither of + Plural Noun + Singular Verb.',
+              'Senior, Junior, Superior, Prefer always take "to" (never "than").',
+              'No sooner ... than | Hardly / Scarcely ... when.',
+              'Furniture, Information, Scenery, Luggage are uncountable (no "-s").'
             ]
           },
           questions: [
-            {
-              q: 'Select the SYNONYM of: DILIGENT',
-              options: ['Careless', 'Industrious', 'Ignorant', 'Hesitant'],
-              ans: 1,
-              exp: 'Diligent means hardworking and careful. "Industrious" is its exact synonym.'
-            },
-            {
-              q: 'Select the ANTONYM of: BENEVOLENT',
-              options: ['Generous', 'Kind', 'Malevolent', 'Helpful'],
-              ans: 2,
-              exp: 'Benevolent means kind/well-meaning; "Malevolent" means wishing harm to others.'
-            },
-            {
-              q: 'Select the SYNONYM of: EPHEMERAL',
-              options: ['Eternal', 'Transient', 'Massive', 'Rigid'],
-              ans: 1,
-              exp: 'Ephemeral means lasting for a very short time, matching "Transient".'
-            },
-            {
-              q: 'Select the ANTONYM of: ABUNDANT',
-              options: ['Plentiful', 'Ample', 'Scarce', 'Rich'],
-              ans: 2,
-              exp: 'Abundant means existing in large quantities; its opposite is "Scarce".'
-            },
-            {
-              q: 'Select the SYNONYM of: CANDID',
-              options: ['Frank', 'Cunning', 'Doubtful', 'Secretive'],
-              ans: 0,
-              exp: 'Candid means truthful and straightforward, synonymous with "Frank".'
-            }
+            { q: 'Find the error: "One of my friend (A) / lives in (B) / Delhi. (C) / No error (D)"', options: ['One of my friend', 'lives in', 'Delhi', 'No error'], ans: 0, exp: '"One of" takes a plural noun: "One of my friends".' },
+            { q: 'Find the error: "She is senior (A) / than me (B) / by two years. (C) / No error (D)"', options: ['She is senior', 'than me', 'by two years', 'No error'], ans: 1, exp: '"Senior" is followed by "to", not "than".' },
+            { q: 'Find the error: "No sooner did the bell ring (A) / when students (B) / ran out. (C) / No error (D)"', options: ['No sooner did the bell ring', 'when students', 'ran out', 'No error'], ans: 1, exp: '"No sooner" pairs with "than", not "when".' },
+            { q: 'Find the error: "He bought (A) / many new furnitures (B) / yesterday. (C) / No error (D)"', options: ['He bought', 'many new furnitures', 'yesterday', 'No error'], ans: 1, exp: '"Furniture" is uncountable; do not add "-s".' },
+            { q: 'Find the error: "Neither Ravi nor his friends (A) / was present (B) / there. (C) / No error (D)"', options: ['Neither Ravi nor his friends', 'was present', 'there', 'No error'], ans: 1, exp: 'Verb agrees with nearest subject ("friends" = plural) ⇒ "were present".' }
+          ]
+        },
+        {
+          id: 'eng_ch2', title: 'Idioms & Phrases (PYQ Classics)', timeMinutes: 5, pdfUrl: '',
+          notes: {
+            subtitle: 'SSC MTS Session 2 • High-Accuracy Topic',
+            summary: 'SSC frequently repeats standard previous-year idioms. Avoid guessing blindly due to -1 negative marking.',
+            points: [
+              'Once in a blue moon — Very rarely.',
+              'Spill the beans — Reveal a secret.',
+              'At the eleventh hour — At the very last moment.',
+              'Break the ice — Start a friendly conversation.',
+              'A piece of cake — A very easy task.'
+            ]
+          },
+          questions: [
+            { q: 'Meaning of: "Once in a blue moon"', options: ['Every month', 'Very rarely', 'At night', 'Frequently'], ans: 1, exp: 'Means something that happens very rarely.' },
+            { q: 'Meaning of: "Spill the beans"', options: ['Waste food', 'Reveal a secret', 'Cook dinner', 'Work hard'], ans: 1, exp: 'Means to disclose a secret accidentally or intentionally.' },
+            { q: 'Meaning of: "At the eleventh hour"', options: ['Early morning', 'At the last moment', 'At 11 AM', 'Never'], ans: 1, exp: 'Means just before the deadline.' },
+            { q: 'Meaning of: "Break the ice"', options: ['Start a fight', 'Initiate conversation', 'Feel cold', 'End friendship'], ans: 1, exp: 'Means to remove awkwardness and start talking.' },
+            { q: 'Meaning of: "A piece of cake"', options: ['Sweet dish', 'Very easy task', 'Small share', 'Party'], ans: 1, exp: 'Refers to something very easy to do.' }
+          ]
+        },
+        {
+          id: 'eng_ch3', title: 'Synonyms & Antonyms (PYQ Vocab)', timeMinutes: 5, pdfUrl: '',
+          notes: {
+            subtitle: 'SSC MTS Session 2 (+3 / -1 Negative)',
+            summary: 'Check the positive or negative tone of a word to eliminate distractors quickly.',
+            points: [
+              'DILIGENT — Syn: Industrious | Ant: Lazy.',
+              'BENEVOLENT — Syn: Kind, Generous | Ant: Malevolent.',
+              'EPHEMERAL — Syn: Transient, Short-lived | Ant: Eternal.',
+              'ABUNDANT — Syn: Plentiful | Ant: Scarce.',
+              'CANDID — Syn: Frank, Honest | Ant: Secretive.'
+            ]
+          },
+          questions: [
+            { q: 'SYNONYM of: DILIGENT', options: ['Careless', 'Industrious', 'Ignorant', 'Slow'], ans: 1, exp: 'Diligent means hardworking, same as Industrious.' },
+            { q: 'ANTONYM of: BENEVOLENT', options: ['Generous', 'Kind', 'Malevolent', 'Helpful'], ans: 2, exp: 'Benevolent (kind) is opposite to Malevolent (harmful).' },
+            { q: 'SYNONYM of: EPHEMERAL', options: ['Eternal', 'Transient', 'Huge', 'Rigid'], ans: 1, exp: 'Ephemeral means short-lived, matching Transient.' },
+            { q: 'ANTONYM of: ABUNDANT', options: ['Plentiful', 'Ample', 'Scarce', 'Rich'], ans: 2, exp: 'Abundant (plenty) is opposite to Scarce.' },
+            { q: 'SYNONYM of: CANDID', options: ['Frank', 'Cunning', 'Doubtful', 'Secretive'], ans: 0, exp: 'Candid means honest and straightforward (Frank).' }
           ]
         }
       ],
 
       gs: [
         {
-          id: 'gs_ch1',
-          title: 'Indian Polity (Important Articles)',
-          timeMinutes: 5,
-          pdfUrl: '',
+          id: 'gs_ch1', title: 'Indian Polity (Important Articles)', timeMinutes: 5, pdfUrl: '',
           notes: {
             subtitle: 'SSC MTS General Awareness • Session 2 (+3 / -1)',
-            summary: 'Fundamental Rights (Part III), DPSP, and key Constitutional Amendments are asked in almost every SSC MTS shift.',
-            sections: [
-              {
-                heading: '1. Super-Important Constitutional Articles',
-                points: [
-                  'Article 14: Equality before Law  |  Article 17: Abolition of Untouchability',
-                  'Article 21A: Right to Education (6–14 yrs, 86th Amendment, 2002)',
-                  'Article 32: Constitutional Remedies ("Heart & Soul" — Dr. B.R. Ambedkar)',
-                  'Article 40: Organization of Village Panchayats (DPSP)',
-                  'Article 51A: Fundamental Duties (42nd Amendment, 1976 — Swaran Singh Committee)',
-                  'Article 280: Finance Commission  |  Article 324: Election Commission'
-                ]
-              }
+            summary: 'Fundamental Rights, DPSP, and Constitutional Amendments are among the most repeated topics in SSC MTS.',
+            points: [
+              'Article 14: Equality before Law | Article 17: Abolition of Untouchability.',
+              'Article 21A: Right to Education (86th Amendment, 2002).',
+              'Article 32: Constitutional Remedies ("Heart & Soul" — Dr. B.R. Ambedkar).',
+              'Article 40: Village Panchayats | Article 51A: Fundamental Duties (42nd Amendment, 1976).',
+              'Article 280: Finance Commission | Article 324: Election Commission.'
             ]
           },
           questions: [
-            {
-              q: 'Which Article of the Indian Constitution deals with the "Abolition of Untouchability"?',
-              options: ['Article 15', 'Article 16', 'Article 17', 'Article 18'],
-              ans: 2,
-              exp: 'Article 17 abolishes untouchability and forbids its practice in any form.'
-            },
-            {
-              q: 'Which Article was called the "Heart and Soul of the Constitution" by Dr. B.R. Ambedkar?',
-              options: ['Article 14', 'Article 21', 'Article 32', 'Article 44'],
-              ans: 2,
-              exp: 'Article 32 (Right to Constitutional Remedies) lets citizens approach the Supreme Court directly.'
-            },
-            {
-              q: 'Fundamental Duties were added to the Constitution by which Amendment?',
-              options: ['42nd Amendment, 1976', '44th Amendment, 1978', '73rd Amendment, 1992', '86th Amendment, 2002'],
-              ans: 0,
-              exp: '42nd Amendment (1976) added Part IV-A (Article 51A) on the Swaran Singh Committee recommendation.'
-            },
-            {
-              q: 'Which Article directs the State to organize Village Panchayats?',
-              options: ['Article 36', 'Article 40', 'Article 44', 'Article 50'],
-              ans: 1,
-              exp: 'Article 40 under DPSP provides for the Organization of Village Panchayats.'
-            },
-            {
-              q: 'The Finance Commission of India is constituted under which Article?',
-              options: ['Article 110', 'Article 148', 'Article 280', 'Article 324'],
-              ans: 2,
-              exp: 'Article 280 deals with the Finance Commission.'
-            }
+            { q: 'Which Article deals with "Abolition of Untouchability"?', options: ['Article 15', 'Article 16', 'Article 17', 'Article 18'], ans: 2, exp: 'Article 17 abolishes untouchability.' },
+            { q: 'Which Article did Dr. B.R. Ambedkar call the "Heart and Soul of the Constitution"?', options: ['Article 14', 'Article 21', 'Article 32', 'Article 44'], ans: 2, exp: 'Article 32 (Right to Constitutional Remedies).' },
+            { q: 'Fundamental Duties were added by which Amendment?', options: ['42nd (1976)', '44th (1978)', '73rd (1992)', '86th (2002)'], ans: 0, exp: '42nd Amendment (1976) added Article 51A on Swaran Singh Committee advice.' },
+            { q: 'Which Article provides for the organization of Village Panchayats?', options: ['Article 36', 'Article 40', 'Article 44', 'Article 50'], ans: 1, exp: 'Article 40 under DPSP.' },
+            { q: 'Finance Commission of India is constituted under:', options: ['Article 110', 'Article 148', 'Article 280', 'Article 324'], ans: 2, exp: 'Article 280 establishes the Finance Commission.' }
           ]
         },
         {
-          id: 'gs_ch2',
-          title: 'Modern History (Freedom Struggle)',
-          timeMinutes: 5,
-          pdfUrl: '',
+          id: 'gs_ch2', title: 'Modern History (Freedom Struggle)', timeMinutes: 5, pdfUrl: '',
           notes: {
-            subtitle: 'SSC MTS General Awareness • Chronology & Movements',
-            summary: 'Focus on Gandhian Era movements, Indian National Congress sessions, and major social reformers.',
-            sections: [
-              {
-                heading: '1. Key Timeline of Modern India',
-                points: [
-                  '1885: Indian National Congress founded by A.O. Hume (1st President: W.C. Bonnerjee).',
-                  '1905: Partition of Bengal by Lord Curzon.',
-                  '1917: Champaran Satyagraha (Mahatma Gandhi’s first Satyagraha in India).',
-                  '1920: Non-Cooperation Movement launched; withdrawn in 1922 after Chauri Chaura.',
-                  '1930: Dandi March (Salt Satyagraha) — March 12 to April 6, 1930.',
-                  '1942: Quit India Movement ("Do or Die" slogan by Mahatma Gandhi).'
-                ]
-              }
+            subtitle: 'SSC MTS General Awareness • Chronology & Leaders',
+            summary: 'Focus on INC foundation, Gandhian movements, and key social reform organizations.',
+            points: [
+              '1885: INC founded by A.O. Hume (1st President: W.C. Bonnerjee).',
+              '1905: Partition of Bengal by Lord Curzon.',
+              '1917: Champaran Satyagraha (Gandhi’s first Satyagraha in India).',
+              '1942: Quit India Movement ("Do or Die" slogan).',
+              '1828: Brahmo Samaj founded by Raja Ram Mohan Roy.'
             ]
           },
           questions: [
-            {
-              q: 'Who was the first President of the Indian National Congress (1885)?',
-              options: ['A.O. Hume', 'Dadabhai Naoroji', 'W.C. Bonnerjee', 'Badruddin Tyabji'],
-              ans: 2,
-              exp: 'Womesh Chunder Bonnerjee presided over the first INC session held in Bombay in 1885.'
-            },
-            {
-              q: 'Mahatma Gandhi’s first Satyagraha in India took place at which location in 1917?',
-              options: ['Kheda', 'Champaran', 'Ahmedabad', 'Bardoli'],
-              ans: 1,
-              exp: 'Champaran Satyagraha (Bihar, 1917) was against the Tinkathia indigo farming system.'
-            },
-            {
-              q: 'Who was the Viceroy of India during the Partition of Bengal in 1905?',
-              options: ['Lord Curzon', 'Lord Minto', 'Lord Canning', 'Lord Dalhousie'],
-              ans: 0,
-              exp: 'Lord Curzon announced the Partition of Bengal in 1905.'
-            },
-            {
-              q: 'The slogan "Do or Die" (Karo ya Maro) was given during which movement?',
-              options: ['Non-Cooperation Movement', 'Civil Disobedience Movement', 'Quit India Movement', 'Swadeshi Movement'],
-              ans: 2,
-              exp: 'Mahatma Gandhi gave the famous "Do or Die" call during the Quit India Movement in August 1942.'
-            },
-            {
-              q: 'Who founded the "Brahmo Samaj" in 1828?',
-              options: ['Swami Vivekananda', 'Dayananda Saraswati', 'Raja Ram Mohan Roy', 'Ishwar Chandra Vidyasagar'],
-              ans: 2,
-              exp: 'Raja Ram Mohan Roy founded Brahmo Samaj in 1828 in Calcutta.'
-            }
+            { q: 'First President of Indian National Congress (1885) was:', options: ['A.O. Hume', 'Dadabhai Naoroji', 'W.C. Bonnerjee', 'Badruddin Tyabji'], ans: 2, exp: 'W.C. Bonnerjee presided over the 1885 Bombay session.' },
+            { q: 'Gandhi’s first Satyagraha in India (1917) was at:', options: ['Kheda', 'Champaran', 'Ahmedabad', 'Bardoli'], ans: 1, exp: 'Champaran Satyagraha in Bihar against indigo planters.' },
+            { q: 'Viceroy during Partition of Bengal (1905) was:', options: ['Lord Curzon', 'Lord Minto', 'Lord Canning', 'Lord Dalhousie'], ans: 0, exp: 'Lord Curzon partitioned Bengal in 1905.' },
+            { q: '"Do or Die" slogan was given during which movement?', options: ['Non-Cooperation', 'Civil Disobedience', 'Quit India', 'Swadeshi'], ans: 2, exp: 'Mahatma Gandhi gave "Do or Die" during Quit India Movement (1942).' },
+            { q: 'Who founded "Brahmo Samaj" in 1828?', options: ['Swami Vivekananda', 'Dayananda Saraswati', 'Raja Ram Mohan Roy', 'I.C. Vidyasagar'], ans: 2, exp: 'Raja Ram Mohan Roy founded Brahmo Samaj in 1828.' }
           ]
         },
         {
-          id: 'gs_ch3',
-          title: 'Static GK (Dances & Festivals)',
-          timeMinutes: 5,
-          pdfUrl: '',
+          id: 'gs_ch3', title: 'Static GK (Dances & Festivals)', timeMinutes: 5, pdfUrl: '',
           notes: {
             subtitle: 'SSC MTS General Awareness • Highest Weightage Static GK',
-            summary: 'Indian Classical Dances, Folk Dances, and State Festivals contribute 2–3 direct questions per shift in SSC MTS.',
-            sections: [
-              {
-                heading: '1. Famous Dances & States',
-                points: [
-                  'Assam: Bihu, Sattriya (Classical)  |  Rajasthan: Ghoomar, Kalbelia',
-                  'Maharashtra: Lavani, Tamasha  |  Gujarat: Garba, Dandiya',
-                  'Kerala: Kathakali, Mohiniyattam  |  Andhra Pradesh: Kuchipudi'
-                ]
-              },
-              {
-                heading: '2. Must-Know Indian Festivals',
-                points: [
-                  'Hornbill Festival — Nagaland ("Festival of Festivals")',
-                  'Wangala (100 Drums Festival) — Meghalaya',
-                  'Pongal — Tamil Nadu  |  Onam — Kerala  |  Losar — Ladakh'
-                ]
-              }
+            summary: 'Classical dances, folk dances, and regional festivals contribute 2–3 direct questions per shift.',
+            points: [
+              'Assam: Bihu, Sattriya (Classical) | Rajasthan: Ghoomar, Kalbelia.',
+              'Maharashtra: Lavani | Kerala: Kathakali, Mohiniyattam.',
+              'Hornbill Festival — Nagaland | Wangala (100 Drums) — Meghalaya.',
+              'Pongal — Tamil Nadu | Onam — Kerala | Losar — Ladakh.'
             ]
           },
           questions: [
-            {
-              q: 'The famous "Hornbill Festival" is celebrated every year in which Indian state?',
-              options: ['Manipur', 'Nagaland', 'Mizoram', 'Assam'],
-              ans: 1,
-              exp: 'Hornbill Festival is celebrated in Nagaland from Dec 1 to 10 and is known as the "Festival of Festivals".'
-            },
-            {
-              q: 'Kalbelia, a UNESCO-recognized folk dance, belongs to which state?',
-              options: ['Gujarat', 'Madhya Pradesh', 'Rajasthan', 'Haryana'],
-              ans: 2,
-              exp: 'Kalbelia is a traditional folk dance of the snake-charmer community in Rajasthan.'
-            },
-            {
-              q: 'Which of the following is a classical dance form originating from Assam?',
-              options: ['Kuchipudi', 'Sattriya', 'Manipuri', 'Odissi'],
-              ans: 1,
-              exp: 'Sattriya is the classical dance of Assam, introduced by Srimanta Sankardev.'
-            },
-            {
-              q: '"Lavani" is a popular traditional folk dance of which Indian state?',
-              options: ['Maharashtra', 'Karnataka', 'Odisha', 'Bihar'],
-              ans: 0,
-              exp: 'Lavani is a famous folk dance of Maharashtra performed to Dholki beats.'
-            },
-            {
-              q: 'The "Wangala Festival" (100 Drums Festival) is celebrated in which state?',
-              options: ['Sikkim', 'Tripura', 'Meghalaya', 'Jharkhand'],
-              ans: 2,
-              exp: 'Wangala is a harvest festival celebrated by the Garo tribe of Meghalaya.'
-            }
+            { q: '"Hornbill Festival" is celebrated in which state?', options: ['Manipur', 'Nagaland', 'Mizoram', 'Assam'], ans: 1, exp: 'Hornbill Festival ("Festival of Festivals") is celebrated in Nagaland.' },
+            { q: 'Kalbelia folk dance belongs to which Indian state?', options: ['Gujarat', 'Madhya Pradesh', 'Rajasthan', 'Haryana'], ans: 2, exp: 'Kalbelia is a UNESCO-listed folk dance of Rajasthan.' },
+            { q: 'Which classical dance form originates from Assam?', options: ['Kuchipudi', 'Sattriya', 'Manipuri', 'Odissi'], ans: 1, exp: 'Sattriya is Assam’s classical dance form.' },
+            { q: '"Lavani" is a famous folk dance of:', options: ['Maharashtra', 'Karnataka', 'Odisha', 'Bihar'], ans: 0, exp: 'Lavani is a traditional folk dance of Maharashtra.' },
+            { q: 'Wangala Festival (100 Drums) is celebrated in:', options: ['Sikkim', 'Tripura', 'Meghalaya', 'Jharkhand'], ans: 2, exp: 'Wangala is a harvest festival of the Garo tribe in Meghalaya.' }
           ]
         }
       ]
     };
 
+    const FALLBACK_SAMPLE_QUESTIONS = [
+      { q: 'Sample Q1: What is 15% of 200?', options: ['20', '25', '30', '35'], ans: 2, exp: '(15 / 100) × 200 = 30.' },
+      { q: 'Sample Q2: Which Article is known as the Right to Equality before Law?', options: ['Article 12', 'Article 14', 'Article 19', 'Article 21'], ans: 1, exp: 'Article 14 guarantees Equality before Law.' },
+      { q: 'Sample Q3: Select the synonym of "CANDID".', options: ['Frank', 'Shy', 'Cruel', 'Hidden'], ans: 0, exp: 'Candid means frank and straightforward.' }
+    ];
+
     /* =========================================================================
-       3. STATE & STORAGE HELPERS
+       3. APP STATE & LOCALSTORAGE HELPERS
        ========================================================================= */
     let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let currentSubject = 'maths';
@@ -1301,30 +774,18 @@
     let activeChapterIndex = -1;
     let currentQIndex = 0;
     let userAnswers = [];
+    let markedForReview = [];
+    let visitedQuestions = [];
     let timerInterval = null;
     let timeLeft = 0;
     let pdfZoom = 100;
+    let activePdfDoc = null;
+    let pdfRenderToken = 0;
     let confirmCallback = null;
 
-    function loadSavedCustomChapters() {
-      try {
-        const saved = localStorage.getItem('mts_light_custom_chapters');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          Object.keys(parsed).forEach(sub => {
-            if (appData[sub] && Array.isArray(parsed[sub])) {
-              appData[sub] = [...appData[sub], ...parsed[sub]];
-            }
-          });
-        }
-      } catch (e) {
-        console.warn('Could not load custom chapters:', e);
-      }
-    }
-
     function getBestScore(chapterId) {
-      const val = localStorage.getItem(`mts_best_${chapterId}`);
-      return val !== null ? Number(val) : null;
+      const v = localStorage.getItem(`mts_best_${chapterId}`);
+      return v !== null ? Number(v) : null;
     }
 
     function setBestScore(chapterId, score) {
@@ -1334,120 +795,105 @@
       }
     }
 
-    function isPdfRead(chapterId) {
-      return localStorage.getItem(`mts_pdf_read_${chapterId}`) === '1';
-    }
-
-    function setPdfRead(chapterId, status) {
-      if (status) {
-        localStorage.setItem(`mts_pdf_read_${chapterId}`, '1');
-      } else {
-        localStorage.removeItem(`mts_pdf_read_${chapterId}`);
-      }
-      updateHomeStats();
-    }
-
     function updateHomeStats() {
-      let pdfsRead = 0;
       let mocksDone = 0;
       let totalChapters = 0;
       Object.values(appData).forEach(list => {
         totalChapters += list.length;
-        list.forEach(ch => {
-          if (isPdfRead(ch.id)) pdfsRead++;
-          if (getBestScore(ch.id) !== null) mocksDone++;
-        });
+        list.forEach(ch => { if (getBestScore(ch.id) !== null) mocksDone++; });
       });
-      document.getElementById('statPdfsRead').textContent = pdfsRead;
       document.getElementById('statMocksDone').textContent = mocksDone;
       document.getElementById('statTotalChapters').textContent = totalChapters;
     }
 
-    /* =========================================================================
-       4. HERO BANNER CUSTOM IMAGE UPLOAD (Saved in localStorage)
-       ========================================================================= */
-    function loadSavedHeroBanner() {
+    function loadCustomChapters() {
       try {
-        const savedImg = localStorage.getItem('mts_hero_banner_img');
-        if (savedImg) {
-          applyCustomHeroBanner(savedImg);
-        }
+        const raw = localStorage.getItem('mts_master_custom_chapters');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        Object.keys(parsed).forEach(sub => {
+          if (appData[sub] && Array.isArray(parsed[sub])) {
+            appData[sub] = [...appData[sub], ...parsed[sub]];
+          }
+        });
       } catch (e) {
-        console.warn('Failed to restore banner:', e);
+        console.warn('Error loading saved chapters:', e);
       }
     }
 
-    function applyCustomHeroBanner(dataUrl) {
-      const imgEl = document.getElementById('customHeroImg');
-      const svgEl = document.getElementById('defaultHeroSvg');
-      const resetBtn = document.getElementById('resetBannerBtn');
-      const scrim = document.getElementById('heroScrim');
+    /* =========================================================================
+       4. HERO BANNER CUSTOM IMAGE UPLOAD
+       ========================================================================= */
+    function loadSavedHeroBanner() {
+      try {
+        const saved = localStorage.getItem('mts_master_hero_banner');
+        if (saved) applyCustomHeroBanner(saved);
+      } catch (e) { /* ignore */ }
+    }
 
-      imgEl.src = dataUrl;
-      imgEl.classList.remove('hidden');
-      svgEl.classList.add('hidden');
-      resetBtn.classList.remove('hidden');
-      scrim.className = 'absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/30';
+    function applyCustomHeroBanner(dataUrl) {
+      document.getElementById('customHeroImg').src = dataUrl;
+      document.getElementById('customHeroImg').classList.remove('hidden');
+      document.getElementById('defaultHeroSvg').classList.add('hidden');
+      document.getElementById('resetBannerBtn').classList.remove('hidden');
+      document.getElementById('heroScrim').className = 'absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/30';
     }
 
     function handleHeroBannerUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
       if (!file.type.startsWith('image/')) {
-        showToast('Please select a valid image file (PNG, JPG, WEBP).', 'error');
+        showToast('Please select a valid image file.', 'error');
         return;
       }
-
       const reader = new FileReader();
-      reader.onload = function (e) {
-        const result = e.target.result;
-        applyCustomHeroBanner(result);
+      reader.onload = e => {
+        applyCustomHeroBanner(e.target.result);
         try {
-          localStorage.setItem('mts_hero_banner_img', result);
-          showToast('Home banner image updated & saved!', 'success');
-        } catch (quotaErr) {
-          showToast('Banner updated (image too large to persist after reload).', 'info');
+          localStorage.setItem('mts_master_hero_banner', e.target.result);
+          showToast('Banner image updated & saved!', 'success');
+        } catch (err) {
+          showToast('Banner updated (too large to save across reloads).', 'info');
         }
       };
       reader.readAsDataURL(file);
     }
 
     function resetHeroBanner() {
-      localStorage.removeItem('mts_hero_banner_img');
+      localStorage.removeItem('mts_master_hero_banner');
       document.getElementById('customHeroImg').classList.add('hidden');
       document.getElementById('customHeroImg').src = '';
       document.getElementById('defaultHeroSvg').classList.remove('hidden');
       document.getElementById('resetBannerBtn').classList.add('hidden');
       document.getElementById('heroBannerInput').value = '';
       document.getElementById('heroScrim').className = 'absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/15 sm:to-transparent';
-      showToast('Restored default MTS Master banner.', 'info');
+      showToast('Default study banner restored.', 'info');
     }
 
     /* =========================================================================
-       5. TOAST & CONFIRMATION MODAL
+       5. TOAST & CUSTOM CONFIRM MODAL
        ========================================================================= */
-    function showToast(message, type = 'info') {
+    function showToast(msg, type = 'info') {
       const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
+      const el = document.createElement('div');
       const styles = {
         success: 'bg-emerald-50 border-emerald-300 text-emerald-900',
         error: 'bg-rose-50 border-rose-300 text-rose-900',
         info: 'bg-white border-blue-200 text-slate-800'
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
-      toast.textContent = message;
-      container.appendChild(toast);
-
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
       setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
       }, 3000);
     }
 
-    function openConfirmModal(title, message, onConfirm) {
+    function openConfirmModal(title, message, onOk) {
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
-      confirmCallback = onConfirm;
+      confirmCallback = onOk;
       document.getElementById('confirmModal').classList.remove('hidden');
     }
 
@@ -1457,40 +903,32 @@
     }
 
     document.getElementById('confirmOkBtn').addEventListener('click', () => {
-      const cb = confirmCallback;
+      const fn = confirmCallback;
       closeConfirmModal();
-      if (typeof cb === 'function') cb();
+      if (typeof fn === 'function') fn();
     });
 
     /* =========================================================================
-       6. HOME VIEW RENDERERS (SUBJECT TABS & CHAPTER CARDS)
+       6. HOME SCREEN RENDERERS
        ========================================================================= */
     function renderSubjectTabs() {
-      const container = document.getElementById('subjectTabs');
-      container.innerHTML = SUBJECTS.map(sub => {
+      document.getElementById('subjectTabs').innerHTML = SUBJECTS.map(sub => {
         const active = sub.id === currentSubject;
-        const cardClass = active
-          ? 'bg-[#2563eb] text-white border-[#2563eb] shadow-md shadow-blue-500/25'
+        const cardCls = active
+          ? 'bg-[#2563eb] text-white border-[#2563eb] shadow-md'
           : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300 hover:shadow-sm';
-
-        const pillClass = active
+        const pillCls = active
           ? 'bg-white/20 text-white border-white/25'
-          : (sub.negative > 0
-              ? 'bg-rose-50 text-rose-700 border-rose-200'
-              : 'bg-emerald-50 text-emerald-700 border-emerald-200');
-
-        const subTextClass = active ? 'text-blue-100' : 'text-slate-500';
+          : (sub.negative > 0 ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
 
         return `
-          <button onclick="selectSubject('${sub.id}')" class="rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer ${cardClass}">
+          <button onclick="selectSubject('${sub.id}')" class="rounded-2xl border p-4 text-left transition cursor-pointer ${cardCls}">
             <div class="flex items-center justify-between gap-2">
               <span class="text-2xl">${sub.icon}</span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${pillClass}">
-                ${sub.session}
-              </span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${pillCls}">${sub.session}</span>
             </div>
             <div class="font-bold text-sm sm:text-base mt-2.5 truncate">${sub.name}</div>
-            <div class="text-[11px] font-medium mt-0.5 ${subTextClass}">${sub.ruleText}</div>
+            <div class="text-[11px] font-medium mt-0.5 ${active ? 'text-blue-100' : 'text-slate-500'}">${sub.ruleText}</div>
           </button>
         `;
       }).join('');
@@ -1498,82 +936,57 @@
 
     function renderSubjectBanner() {
       const sub = SUBJECTS.find(s => s.id === currentSubject);
-      const chapters = appData[currentSubject] || [];
-      const banner = document.getElementById('subjectBanner');
+      const count = (appData[currentSubject] || []).length;
+      const badge = sub.negative > 0
+        ? `<span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-semibold text-xs">⚠️ Session 2: +3 Correct, -1 Wrong</span>`
+        : `<span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-xs">✅ Session 1: +3 Correct, No Negative</span>`;
 
-      const ruleBadge = sub.negative > 0
-        ? `<span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-semibold text-xs">⚠️ Session 2 Marking: +3 Correct, -1 Wrong</span>`
-        : `<span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-xs">✅ Session 1 Marking: +3 Correct, No Negative</span>`;
-
-      banner.innerHTML = `
+      document.getElementById('subjectBanner').innerHTML = `
         <div class="flex items-center gap-2 text-slate-800 font-bold text-sm sm:text-base">
           <span>${sub.icon}</span>
           <span>${sub.name}</span>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600">${chapters.length} Chapters</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600">${count} Chapters</span>
         </div>
-        ${ruleBadge}
+        ${badge}
       `;
     }
 
     function renderChapters() {
-      const list = document.getElementById('chapterList');
       const chapters = appData[currentSubject] || [];
+      const listEl = document.getElementById('chapterList');
 
       if (!chapters.length) {
-        list.innerHTML = `
-          <div class="rounded-2xl bg-white border border-slate-200 p-10 text-center text-slate-500">
-            No chapters yet. Click <b>＋ Add Chapter / PDF</b> in the top bar to add one!
-          </div>`;
+        listEl.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-10 text-center text-slate-500">No chapters yet. Click <b>+ Add Chapter / PDF</b> above!</div>`;
         return;
       }
 
-      list.innerHTML = chapters.map((ch, idx) => {
-        const read = isPdfRead(ch.id);
+      listEl.innerHTML = chapters.map((ch, idx) => {
         const best = getBestScore(ch.id);
         const qCount = ch.questions ? ch.questions.length : 0;
         const maxMarks = qCount * 3;
-        const hasRealPdf = Boolean(ch.pdfUrl);
+        const hasCustomPdf = Boolean(ch.pdfData || ch.pdfUrl);
 
         return `
-          <article class="rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200">
+          <article class="rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-extrabold text-[#2563eb] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">
-                  CH ${idx + 1}
-                </span>
+                <span class="text-xs font-extrabold text-[#2563eb] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg">CH ${idx + 1}</span>
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(ch.title)}</h3>
-                ${hasRealPdf ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-[#4f46e5] border border-indigo-200">Custom PDF</span>` : ''}
+                ${hasCustomPdf ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-[#4f46e5] border border-indigo-200">PDF Attached</span>` : ''}
               </div>
-
               <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-500">
                 <span class="font-medium">📝 ${qCount} Questions</span>
                 <span>•</span>
                 <span class="font-medium">⏱ ${ch.timeMinutes || 5} Min</span>
-
-                <!-- PDF Status Badge -->
-                <button onclick="togglePdfReadStatus('${ch.id}')" title="Click to toggle PDF Read status" class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold transition cursor-pointer ${
-                  read
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                    : 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200'
-                }">
-                  ${read ? 'PDF Read ✅' : 'PDF Ready'}
-                </button>
-
-                <!-- Best Score Badge -->
-                ${best !== null ? `
-                  <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold">
-                    🏆 Best: ${best}/${maxMarks}
-                  </span>
-                ` : ''}
+                ${best !== null ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold">🏆 Best: ${best}/${maxMarks}</span>` : ''}
               </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex items-center gap-2.5 shrink-0">
               <button onclick="openPdfModal(${idx})" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#4f46e5] text-xs sm:text-sm font-semibold transition cursor-pointer">
                 📄 Read PDF
               </button>
-              <button onclick="startQuiz(${idx})" ${qCount === 0 ? 'disabled' : ''} class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm shadow-blue-500/20 transition cursor-pointer">
+              <button onclick="startQuiz(${idx})" ${qCount === 0 ? 'disabled' : ''} class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-[#2563eb] hover:bg-blue-700 disabled:opacity-40 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
                 🚀 Start Mock
               </button>
             </div>
@@ -1582,30 +995,23 @@
       }).join('');
     }
 
-    function selectSubject(subjectId) {
-      currentSubject = subjectId;
+    function selectSubject(id) {
+      currentSubject = id;
       renderSubjectTabs();
       renderSubjectBanner();
       renderChapters();
     }
 
-    function togglePdfReadStatus(chapterId) {
-      const next = !isPdfRead(chapterId);
-      setPdfRead(chapterId, next);
-      renderChapters();
-      showToast(next ? 'Marked as PDF Read ✅' : 'Status set to PDF Ready', 'info');
-    }
-
     /* =========================================================================
-       7. BUILT-IN LIGHT PDF VIEWER MODAL
+       7. INLINE PDF VIEWER (PDF.JS HIGH-DPI CANVAS + DRIVE / GOOGLE DOCS FALLBACK)
        ========================================================================= */
-    function formatPdfUrl(url) {
-      if (!url) return '';
-      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveMatch && driveMatch[1]) {
-        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-      }
-      return url;
+    function extractGoogleDriveId(url) {
+      if (!url) return null;
+      const m1 = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1 && m1[1]) return m1[1];
+      const m2 = url.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+      if (m2 && m2[1]) return m2[1];
+      return null;
     }
 
     function openPdfModal(chapterIdx) {
@@ -1613,153 +1019,265 @@
       activeChapter = appData[currentSubject][chapterIdx];
       if (!activeChapter) return;
 
-      if (!isPdfRead(activeChapter.id)) {
-        setPdfRead(activeChapter.id, true);
-        renderChapters();
-      }
-
-      document.getElementById('pdfModalTitle').textContent = activeChapter.title;
-      document.getElementById('quickAttachBar').classList.add('hidden');
-      document.getElementById('quickDriveUrlInput').value = '';
       pdfZoom = 100;
-      applyPdfZoom();
-
-      renderPdfModalContent();
+      activePdfDoc = null;
+      document.getElementById('pdfModalTitle').textContent = activeChapter.title;
+      document.getElementById('pdfZoomLabel').textContent = '100%';
+      document.getElementById('inlineLocalPdfInput').value = '';
       document.getElementById('pdfModal').classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
+
+      renderPdfModalContent();
     }
 
-    function renderPdfModalContent() {
+    async function renderPdfModalContent() {
+      const canvasContainer = document.getElementById('pdfCanvasContainer');
       const a4Container = document.getElementById('a4NotesContainer');
-      const realFrame = document.getElementById('realPdfFrame');
-      const zoomControls = document.getElementById('pdfZoomControls');
-      const extLink = document.getElementById('pdfExternalLink');
+      const extFrame = document.getElementById('externalPdfFrame');
+      const loadingEl = document.getElementById('pdfLoadingOverlay');
+      const zoomCtrl = document.getElementById('pdfZoomControls');
+      const pageCountEl = document.getElementById('pdfPageCount');
       const sourceLabel = document.getElementById('pdfSourceLabel');
       const resetBtn = document.getElementById('resetToBuiltInBtn');
 
-      if (activeChapter.pdfUrl) {
-        a4Container.classList.add('hidden');
-        zoomControls.classList.add('hidden');
-        realFrame.classList.remove('hidden');
-        realFrame.src = formatPdfUrl(activeChapter.pdfUrl);
+      // Reset all display modes
+      pdfRenderToken++;
+      activePdfDoc = null;
+      canvasContainer.classList.add('hidden');
+      canvasContainer.innerHTML = '';
+      a4Container.classList.add('hidden');
+      extFrame.classList.add('hidden');
+      extFrame.src = '';
+      loadingEl.classList.add('hidden');
 
-        extLink.href = activeChapter.pdfUrl;
-        extLink.classList.remove('hidden');
-        sourceLabel.textContent = activeChapter.pdfUrl.startsWith('blob:')
-          ? 'Attached Local PDF Document'
-          : 'Embedded Google Drive / External PDF';
-
+      // MODE 1: Attached Local PDF (Uint8Array / ArrayBuffer) -> Render EVERY page onto high-DPI Canvas via PDF.js
+      if (activeChapter.pdfData && activeChapter.pdfData.length > 0) {
+        zoomCtrl.classList.remove('hidden');
+        pageCountEl.classList.remove('hidden');
+        pageCountEl.textContent = 'Loading...';
+        sourceLabel.textContent = activeChapter.pdfFileName
+          ? `Local PDF (Inline Canvas): ${activeChapter.pdfFileName}`
+          : 'Local PDF (Inline Canvas)';
         resetBtn.classList.toggle('hidden', !activeChapter.notes);
-      } else {
-        realFrame.classList.add('hidden');
-        realFrame.src = '';
-        extLink.classList.add('hidden');
-        resetBtn.classList.add('hidden');
-        a4Container.classList.remove('hidden');
-        zoomControls.classList.remove('hidden');
-        sourceLabel.textContent = 'Built-in A4 Revision Notes Sheet';
 
-        const notes = activeChapter.notes;
-        const paper = document.getElementById('a4Paper');
-        if (notes) {
-          paper.innerHTML = `
-            <div class="flex items-start justify-between border-b-2 border-[#2563eb] pb-4 mb-6">
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#2563eb]">MTS MASTER • A4 REVISION NOTES</div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${escapeHtml(activeChapter.title)}</h1>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(notes.subtitle)}</p>
-              </div>
-              <div class="text-right text-[11px] text-slate-400 font-mono shrink-0">
-                <div class="font-bold text-slate-600">SSC MTS</div>
-                <div>Page 1 / 1</div>
-              </div>
-            </div>
+        await loadPdfViaPdfJs({ data: activeChapter.pdfData.slice(0) });
+        return;
+      }
 
-            <div class="bg-blue-50 border-l-4 border-[#2563eb] p-4 rounded-r-xl mb-6 text-sm text-slate-700 leading-relaxed">
-              <strong class="text-slate-900">Quick Summary:</strong> ${escapeHtml(notes.summary)}
-            </div>
+      // MODE 2: Google Drive Link OR External PDF URL
+      if (activeChapter.pdfUrl) {
+        resetBtn.classList.toggle('hidden', !activeChapter.notes);
+        zoomCtrl.classList.add('hidden');
+        pageCountEl.classList.add('hidden');
+        extFrame.classList.remove('hidden');
 
-            <div class="space-y-6">
-              ${notes.sections.map(sec => `
-                <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-2.5 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#4f46e5]"></span>
-                    ${escapeHtml(sec.heading)}
-                  </h2>
-                  <ul class="space-y-2 pl-5">
-                    ${sec.points.map(pt => `
-                      <li class="text-sm text-slate-700 leading-relaxed list-disc">${escapeHtml(pt)}</li>
-                    `).join('')}
-                  </ul>
-                </div>
-              `).join('')}
-            </div>
-
-            <div class="mt-10 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-              <span>Done revising? Click <b>"🚀 Start Mock Now →"</b> above to test yourself!</span>
-              <span class="font-bold text-[#2563eb]">MTS Master</span>
-            </div>
-          `;
+        const driveId = extractGoogleDriveId(activeChapter.pdfUrl);
+        if (driveId) {
+          extFrame.src = `https://drive.google.com/file/d/${driveId}/preview`;
+          sourceLabel.textContent = 'Google Drive Inline Preview';
         } else {
-          paper.innerHTML = `
-            <div class="text-center py-16 text-slate-500">
-              <p class="text-base font-bold text-slate-700 mb-2">No PDF attached to this chapter yet.</p>
-              <p class="text-sm">Click <b>📎 Attach Real PDF</b> above to load a local .pdf or Google Drive link.</p>
-            </div>
-          `;
+          extFrame.src = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(activeChapter.pdfUrl)}`;
+          sourceLabel.textContent = 'External PDF (Google Docs Inline Viewer)';
         }
+        return;
+      }
+
+      // MODE 3: Built-in A4 Revision Notes
+      resetBtn.classList.add('hidden');
+      zoomCtrl.classList.remove('hidden');
+      pageCountEl.classList.remove('hidden');
+      pageCountEl.textContent = 'Page 1 / 1';
+      sourceLabel.textContent = 'Built-in A4 Revision Notes';
+      a4Container.classList.remove('hidden');
+      applyA4Zoom();
+
+      const paper = document.getElementById('a4Paper');
+      const notes = activeChapter.notes;
+      if (notes) {
+        paper.innerHTML = `
+          <div class="flex items-start justify-between border-b-2 border-[#2563eb] pb-4 mb-6">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#2563eb]">MTS MASTER • A4 REVISION NOTES</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${escapeHtml(activeChapter.title)}</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(notes.subtitle)}</p>
+            </div>
+            <div class="text-right text-[11px] text-slate-400 font-mono shrink-0">
+              <div class="font-bold text-slate-600">SSC MTS</div>
+              <div>Page 1 / 1</div>
+            </div>
+          </div>
+          <div class="bg-blue-50 border-l-4 border-[#2563eb] p-4 rounded-r-xl mb-6 text-sm text-slate-700 leading-relaxed">
+            <strong class="text-slate-900">Key Concept:</strong> ${escapeHtml(notes.summary)}
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#4f46e5]"></span>
+            Must-Revise Exam Points &amp; Short Tricks
+          </h2>
+          <ul class="space-y-2.5 pl-5">
+            ${notes.points.map(pt => `<li class="text-sm text-slate-700 leading-relaxed list-disc">${escapeHtml(pt)}</li>`).join('')}
+          </ul>
+          <div class="mt-10 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>Tip: Click <b>📎 Attach Local PDF</b> above to view your own PDF inline!</span>
+            <span class="font-bold text-[#2563eb]">MTS Master</span>
+          </div>
+        `;
+      } else {
+        paper.innerHTML = `
+          <div class="text-center py-16 text-slate-500">
+            <p class="text-base font-bold text-slate-700 mb-2">No PDF attached yet.</p>
+            <p class="text-sm">Click <b>📎 Attach Local PDF</b> above to open any PDF file directly inside this viewer.</p>
+          </div>
+        `;
+      }
+    }
+
+    async function loadPdfViaPdfJs(srcObj) {
+      const loadingEl = document.getElementById('pdfLoadingOverlay');
+      const loadingText = document.getElementById('pdfLoadingText');
+      const canvasContainer = document.getElementById('pdfCanvasContainer');
+      const pageCountEl = document.getElementById('pdfPageCount');
+
+      if (typeof pdfjsLib === 'undefined') {
+        showToast('PDF.js failed to load. Please check internet connection.', 'error');
+        return;
+      }
+
+      const token = ++pdfRenderToken;
+      loadingEl.classList.remove('hidden');
+      loadingText.textContent = 'Opening PDF inline...';
+      canvasContainer.classList.add('hidden');
+      canvasContainer.innerHTML = '';
+
+      try {
+        const pdfDoc = await pdfjsLib.getDocument(srcObj).promise;
+        if (token !== pdfRenderToken) return;
+        activePdfDoc = pdfDoc;
+        pageCountEl.textContent = `${pdfDoc.numPages} ${pdfDoc.numPages === 1 ? 'Page' : 'Pages'}`;
+        await renderAllPdfPages(pdfDoc, token);
+      } catch (err) {
+        console.error('PDF.js render error:', err);
+        loadingEl.classList.add('hidden');
+        showToast('Could not render PDF. Ensure it is a valid, unlocked PDF file.', 'error');
+      }
+    }
+
+    async function renderAllPdfPages(pdfDoc, token) {
+      const loadingEl = document.getElementById('pdfLoadingOverlay');
+      const loadingText = document.getElementById('pdfLoadingText');
+      const canvasContainer = document.getElementById('pdfCanvasContainer');
+      const viewerBody = document.getElementById('pdfViewerBody');
+
+      loadingEl.classList.remove('hidden');
+      canvasContainer.innerHTML = '';
+      canvasContainer.classList.remove('hidden');
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const containerWidth = Math.max(280, Math.min(820, (viewerBody.clientWidth || window.innerWidth) - 36));
+
+      for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+        if (token !== pdfRenderToken) return;
+        loadingText.textContent = `Rendering page ${pageNum} of ${pdfDoc.numPages}...`;
+
+        const page = await pdfDoc.getPage(pageNum);
+        if (token !== pdfRenderToken) return;
+
+        const unscaled = page.getViewport({ scale: 1 });
+        const scale = (containerWidth / unscaled.width) * (pdfZoom / 100);
+        const viewport = page.getViewport({ scale });
+
+        const pageCard = document.createElement('div');
+        pageCard.className = 'bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden flex flex-col items-center';
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+        canvas.className = 'block max-w-none';
+
+        const footer = document.createElement('div');
+        footer.className = 'w-full px-3 py-1.5 bg-slate-50 border-t border-slate-100 text-[11px] font-semibold text-slate-500 flex justify-between';
+        footer.innerHTML = `<span>${escapeHtml(activeChapter.title)}</span><span>Page ${pageNum} / ${pdfDoc.numPages}</span>`;
+
+        pageCard.appendChild(canvas);
+        pageCard.appendChild(footer);
+        canvasContainer.appendChild(pageCard);
+
+        await page.render({
+          canvasContext: ctx,
+          viewport,
+          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+        }).promise;
+      }
+
+      if (token === pdfRenderToken) {
+        loadingEl.classList.add('hidden');
       }
     }
 
     function adjustPdfZoom(delta) {
-      pdfZoom = Math.min(140, Math.max(70, pdfZoom + delta));
-      applyPdfZoom();
+      pdfZoom = Math.min(200, Math.max(60, pdfZoom + delta));
+      document.getElementById('pdfZoomLabel').textContent = `${pdfZoom}%`;
+      if (activePdfDoc) {
+        const token = ++pdfRenderToken;
+        renderAllPdfPages(activePdfDoc, token);
+      } else {
+        applyA4Zoom();
+      }
     }
 
-    function applyPdfZoom() {
+    function applyA4Zoom() {
       document.getElementById('pdfZoomLabel').textContent = `${pdfZoom}%`;
       document.getElementById('a4NotesContainer').style.maxWidth = `${Math.round(794 * (pdfZoom / 100))}px`;
     }
 
-    function toggleQuickAttachBar() {
-      document.getElementById('quickAttachBar').classList.toggle('hidden');
+    function readFileAsUint8Array(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(new Uint8Array(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsArrayBuffer(file);
+      });
     }
 
-    function handleQuickLocalPdf(event) {
+    async function handleInlineLocalPdf(event) {
       const file = event.target.files[0];
       if (!file) return;
-      if (file.type !== 'application/pdf') {
-        showToast('Please select a valid .pdf file.', 'error');
+      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+        showToast('Please pick a valid .pdf file.', 'error');
         return;
       }
-      activeChapter.pdfUrl = URL.createObjectURL(file);
-      renderPdfModalContent();
-      renderChapters();
-      showToast(`Attached "${file.name}"!`, 'success');
-    }
-
-    function handleQuickDrivePdf() {
-      const url = document.getElementById('quickDriveUrlInput').value.trim();
-      if (!url) {
-        showToast('Please paste a PDF or Google Drive link first.', 'error');
-        return;
+      try {
+        activeChapter.pdfData = await readFileAsUint8Array(file);
+        activeChapter.pdfFileName = file.name;
+        activeChapter.pdfUrl = '';
+        pdfZoom = 100;
+        document.getElementById('pdfZoomLabel').textContent = '100%';
+        renderChapters();
+        await renderPdfModalContent();
+        showToast(`Opened "${file.name}" inline!`, 'success');
+      } catch (err) {
+        showToast('Failed to read local PDF file.', 'error');
       }
-      activeChapter.pdfUrl = url;
-      renderPdfModalContent();
-      renderChapters();
-      showToast('PDF link loaded!', 'success');
     }
 
     function resetChapterPdfToBuiltIn() {
+      activeChapter.pdfData = null;
+      activeChapter.pdfFileName = '';
       activeChapter.pdfUrl = '';
-      renderPdfModalContent();
+      pdfZoom = 100;
       renderChapters();
-      showToast('Switched back to Built-in A4 Notes.', 'info');
+      renderPdfModalContent();
+      showToast('Switched back to built-in A4 notes.', 'info');
     }
 
     function closePdfModal() {
+      pdfRenderToken++;
+      activePdfDoc = null;
       document.getElementById('pdfModal').classList.add('hidden');
-      document.getElementById('realPdfFrame').src = '';
+      document.getElementById('pdfCanvasContainer').innerHTML = '';
+      document.getElementById('externalPdfFrame').src = '';
       document.body.classList.remove('overflow-hidden');
     }
 
@@ -1770,20 +1288,23 @@
     }
 
     /* =========================================================================
-       8. INTERACTIVE MOCK TEST ENGINE (LIGHT MODE)
+       8. MOCK TEST ENGINE & COLOR-CODED PALETTE
        ========================================================================= */
     function startQuiz(chapterIdx) {
       activeChapterIndex = chapterIdx;
       activeChapter = appData[currentSubject][chapterIdx];
-
       if (!activeChapter || !activeChapter.questions || !activeChapter.questions.length) {
-        showToast('No mock questions in this chapter yet.', 'error');
+        showToast('No mock questions available for this chapter.', 'error');
         return;
       }
 
       const sub = SUBJECTS.find(s => s.id === currentSubject);
+      const total = activeChapter.questions.length;
       currentQIndex = 0;
-      userAnswers = new Array(activeChapter.questions.length).fill(null);
+      userAnswers = new Array(total).fill(null);
+      markedForReview = new Array(total).fill(false);
+      visitedQuestions = new Array(total).fill(false);
+      visitedQuestions[0] = true;
       timeLeft = (activeChapter.timeMinutes || 5) * 60;
 
       document.getElementById('homeView').classList.add('hidden');
@@ -1807,7 +1328,7 @@
         updateTimerDisplay();
         if (timeLeft <= 0) {
           clearInterval(timerInterval);
-          showToast('Time is up! Submitting mock test...', 'info');
+          showToast('Time up! Auto-submitting mock...', 'info');
           submitQuiz();
         }
       }, 1000);
@@ -1818,11 +1339,9 @@
       const s = String(Math.max(0, timeLeft) % 60).padStart(2, '0');
       const el = document.getElementById('timerDisplay');
       el.textContent = `⏱ ${m}:${s}`;
-      if (timeLeft <= 30) {
-        el.className = 'px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-mono font-bold text-sm sm:text-base flex items-center gap-1.5 animate-pulse';
-      } else {
-        el.className = 'px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-mono font-bold text-sm sm:text-base flex items-center gap-1.5';
-      }
+      el.className = timeLeft <= 30
+        ? 'px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-mono font-bold text-sm sm:text-base animate-pulse'
+        : 'px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-mono font-bold text-sm sm:text-base';
     }
 
     function toggleMobilePalette() {
@@ -1830,23 +1349,28 @@
     }
 
     function renderPalette() {
-      const palette = document.getElementById('questionPalette');
       const answeredCount = userAnswers.filter(a => a !== null).length;
       document.getElementById('paletteProgress').textContent = `${answeredCount}/${activeChapter.questions.length} Answered`;
 
-      palette.innerHTML = activeChapter.questions.map((_, idx) => {
+      document.getElementById('questionPalette').innerHTML = activeChapter.questions.map((_, idx) => {
         const isCurrent = idx === currentQIndex;
         const isAnswered = userAnswers[idx] !== null;
+        const isMarked = markedForReview[idx];
+        const isVisited = visitedQuestions[idx];
 
-        let pillClass = 'bg-slate-100 border-slate-200 text-slate-700 hover:border-blue-300';
-        if (isCurrent) {
-          pillClass = 'bg-[#2563eb] border-[#2563eb] text-white font-extrabold shadow-sm';
+        // Status colors: Purple (Marked), Green (Answered), Red (Visited & Not Answered), Gray (Not Visited)
+        let cls = 'bg-slate-100 border-slate-300 text-slate-600';
+        if (isMarked) {
+          cls = 'bg-purple-500 border-purple-600 text-white font-bold';
         } else if (isAnswered) {
-          pillClass = 'bg-emerald-500 border-emerald-500 text-white font-bold';
+          cls = 'bg-emerald-500 border-emerald-600 text-white font-bold';
+        } else if (isVisited) {
+          cls = 'bg-rose-500 border-rose-600 text-white font-bold';
         }
 
+        const ring = isCurrent ? 'ring-2 ring-offset-2 ring-[#2563eb] scale-105' : '';
         return `
-          <button onclick="jumpToQuestion(${idx})" class="h-10 rounded-xl border text-xs flex items-center justify-center transition cursor-pointer ${pillClass}">
+          <button onclick="jumpToQuestion(${idx})" class="h-10 rounded-xl border text-xs flex items-center justify-center transition cursor-pointer ${cls} ${ring}">
             ${idx + 1}
           </button>
         `;
@@ -1854,6 +1378,7 @@
     }
 
     function renderQuestion() {
+      visitedQuestions[currentQIndex] = true;
       const q = activeChapter.questions[currentQIndex];
       const total = activeChapter.questions.length;
 
@@ -1861,20 +1386,25 @@
       document.getElementById('quizCounterBadge').textContent = `Question ${currentQIndex + 1} / ${total}`;
       document.getElementById('questionText').textContent = `Q${currentQIndex + 1}. ${q.q}`;
 
-      const optionsBox = document.getElementById('optionsBox');
-      optionsBox.innerHTML = q.options.map((opt, idx) => {
+      const markBtn = document.getElementById('markReviewBtn');
+      if (markedForReview[currentQIndex]) {
+        markBtn.textContent = '🔖 Marked ✓';
+        markBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-600 text-white border border-purple-600 transition cursor-pointer';
+      } else {
+        markBtn.textContent = '🔖 Mark for Review';
+        markBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition cursor-pointer';
+      }
+
+      document.getElementById('optionsBox').innerHTML = q.options.map((opt, idx) => {
         const selected = userAnswers[currentQIndex] === idx;
-        const optClass = selected
+        const optCls = selected
           ? 'border-[#2563eb] bg-blue-50 text-slate-900 ring-2 ring-blue-500/20'
           : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800';
-
-        const letterClass = selected
-          ? 'bg-[#2563eb] text-white'
-          : 'bg-slate-100 text-slate-600';
+        const badgeCls = selected ? 'bg-[#2563eb] text-white' : 'bg-slate-100 text-slate-600';
 
         return `
-          <button onclick="selectOption(${idx})" class="w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-center gap-3.5 transition cursor-pointer ${optClass}">
-            <span class="w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${letterClass}">
+          <button onclick="selectOption(${idx})" class="w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-center gap-3.5 transition cursor-pointer ${optCls}">
+            <span class="w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">
               ${String.fromCharCode(65 + idx)}
             </span>
             <span class="text-sm sm:text-base font-medium leading-snug">${escapeHtml(opt)}</span>
@@ -1890,8 +1420,8 @@
       renderPalette();
     }
 
-    function selectOption(optIdx) {
-      userAnswers[currentQIndex] = optIdx;
+    function selectOption(idx) {
+      userAnswers[currentQIndex] = idx;
       renderQuestion();
     }
 
@@ -1900,8 +1430,14 @@
       renderQuestion();
     }
 
+    function toggleMarkForReview() {
+      markedForReview[currentQIndex] = !markedForReview[currentQIndex];
+      renderQuestion();
+    }
+
     function jumpToQuestion(idx) {
       currentQIndex = idx;
+      visitedQuestions[idx] = true;
       renderQuestion();
     }
 
@@ -1909,27 +1445,23 @@
       const next = currentQIndex + step;
       if (next >= 0 && next < activeChapter.questions.length) {
         currentQIndex = next;
+        visitedQuestions[next] = true;
         renderQuestion();
       }
     }
 
     function confirmExitQuiz() {
-      openConfirmModal(
-        'Exit Mock Test?',
-        'Your current mock progress will be lost. Do you want to go back to the chapter list?',
-        () => {
-          clearInterval(timerInterval);
-          goHome();
-        }
-      );
+      openConfirmModal('Exit Mock Test?', 'Your current progress will be lost. Return to chapters?', () => {
+        clearInterval(timerInterval);
+        goHome();
+      });
     }
 
     function confirmSubmitQuiz() {
       const attempted = userAnswers.filter(a => a !== null).length;
-      const total = activeChapter.questions.length;
       openConfirmModal(
         'Submit Mock Test?',
-        `You have attempted ${attempted} out of ${total} questions. Ready to view your score and solutions?`,
+        `You attempted ${attempted} of ${activeChapter.questions.length} questions. Submit now to see your score and solutions?`,
         submitQuiz
       );
     }
@@ -1938,52 +1470,37 @@
       clearInterval(timerInterval);
       const sub = SUBJECTS.find(s => s.id === currentSubject);
       const neg = sub.negative;
-
-      let correct = 0;
-      let wrong = 0;
-      let skip = 0;
+      let correct = 0, wrong = 0, skip = 0;
 
       const reviewHTML = activeChapter.questions.map((q, idx) => {
         const uAns = userAnswers[idx];
-        let badge = '';
-        let borderAccent = 'border-slate-200';
-
+        let badge = '', borderCls = 'border-slate-200';
         if (uAns === null) {
           skip++;
           badge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">⚪ Skipped (0)</span>`;
         } else if (uAns === q.ans) {
           correct++;
-          borderAccent = 'border-emerald-200';
+          borderCls = 'border-emerald-200';
           badge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ Correct (+3)</span>`;
         } else {
           wrong++;
-          borderAccent = 'border-rose-200';
+          borderCls = 'border-rose-200';
           badge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">❌ Wrong (${neg ? '-1' : '0'})</span>`;
         }
 
         return `
-          <div class="rounded-2xl bg-white border ${borderAccent} shadow-sm p-4 sm:p-5 space-y-2.5">
+          <div class="rounded-2xl bg-white border ${borderCls} shadow-sm p-4 sm:p-5 space-y-2.5">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <h4 class="text-sm sm:text-base font-bold text-slate-900">Q${idx + 1}. ${escapeHtml(q.q)}</h4>
               ${badge}
             </div>
-
             <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs sm:text-sm">
-              <span class="text-slate-500">
-                Your Answer: <strong class="${uAns === q.ans ? 'text-emerald-700' : (uAns === null ? 'text-amber-700' : 'text-rose-600')}">
-                  ${uAns !== null ? `${String.fromCharCode(65 + uAns)}. ${escapeHtml(q.options[uAns])}` : 'Not Attempted'}
-                </strong>
-              </span>
-              <span class="text-slate-500">
-                Correct Answer: <strong class="text-emerald-700">${String.fromCharCode(65 + q.ans)}. ${escapeHtml(q.options[q.ans])}</strong>
-              </span>
+              <span class="text-slate-500">Your Answer: <strong class="${uAns === q.ans ? 'text-emerald-700' : (uAns === null ? 'text-amber-700' : 'text-rose-600')}">
+                ${uAns !== null ? `${String.fromCharCode(65 + uAns)}. ${escapeHtml(q.options[uAns])}` : 'Not Attempted'}
+              </strong></span>
+              <span class="text-slate-500">Correct Answer: <strong class="text-emerald-700">${String.fromCharCode(65 + q.ans)}. ${escapeHtml(q.options[q.ans])}</strong></span>
             </div>
-
-            ${q.exp ? `
-              <div class="rounded-xl bg-blue-50/80 border-l-4 border-[#2563eb] px-3.5 py-2.5 text-xs sm:text-sm text-slate-700">
-                <strong class="text-[#2563eb]">💡 Explanation:</strong> ${escapeHtml(q.exp)}
-              </div>
-            ` : ''}
+            ${q.exp ? `<div class="rounded-xl bg-blue-50/80 border-l-4 border-[#2563eb] px-3.5 py-2.5 text-xs sm:text-sm text-slate-700"><strong class="text-[#2563eb]">💡 Explanation:</strong> ${escapeHtml(q.exp)}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -2001,8 +1518,8 @@
 
       document.getElementById('resTitle').textContent = activeChapter.title;
       document.getElementById('resRule').textContent = neg > 0
-        ? `SSC MTS ${sub.session} (${sub.name}): +3 for Correct, -1 for Wrong`
-        : `SSC MTS ${sub.session} (${sub.name}): +3 for Correct, No Negative Marking`;
+        ? `SSC MTS ${sub.session} (${sub.name}): +3 Correct, -1 Wrong`
+        : `SSC MTS ${sub.session} (${sub.name}): +3 Correct, No Negative Marking`;
 
       document.getElementById('resScore').textContent = totalScore;
       document.getElementById('resMaxScore').textContent = `Score / ${maxMarks}`;
@@ -2015,13 +1532,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function retakeQuiz() {
-      startQuiz(activeChapterIndex);
-    }
-
-    function openPdfFromResult() {
-      openPdfModal(activeChapterIndex);
-    }
+    function retakeQuiz() { startQuiz(activeChapterIndex); }
+    function openPdfFromResult() { openPdfModal(activeChapterIndex); }
 
     function goHome() {
       clearInterval(timerInterval);
@@ -2033,20 +1545,14 @@
     }
 
     /* =========================================================================
-       9. ADD CUSTOM CHAPTER / PDF MODAL
+       9. ADD CHAPTER / PDF MODAL LOGIC
        ========================================================================= */
-    const SAMPLE_JSON_TEMPLATE = `[
+    const SAMPLE_JSON_STR = `[
   {
-    "q": "A can complete a work in 10 days and B in 15 days. Together they will finish it in how many days?",
+    "q": "A can finish a job in 10 days and B in 15 days. Together they take:",
     "options": ["5 days", "6 days", "8 days", "9 days"],
     "ans": 1,
-    "exp": "Short Trick: (a × b) / (a + b) = (10 × 15) / 25 = 6 days."
-  },
-  {
-    "q": "If 12 men can complete a job in 8 days, how many days will 16 men take?",
-    "options": ["4 days", "5 days", "6 days", "7 days"],
-    "ans": 2,
-    "exp": "M1 × D1 = M2 × D2 ⇒ 12 × 8 = 16 × D2 ⇒ D2 = 6 days."
+    "exp": "(10 × 15) / (10 + 15) = 6 days."
   }
 ]`;
 
@@ -2065,11 +1571,10 @@
     }
 
     function fillSampleJson() {
-      document.getElementById('customQuestionsJson').value = SAMPLE_JSON_TEMPLATE;
-      showToast('Sample questions template inserted!', 'info');
+      document.getElementById('customQuestionsJson').value = SAMPLE_JSON_STR;
     }
 
-    function saveCustomChapter(event) {
+    async function saveCustomChapter(event) {
       event.preventDefault();
       try {
         const subject = document.getElementById('customSubject').value;
@@ -2079,25 +1584,27 @@
         const driveUrl = document.getElementById('customDriveUrl').value.trim();
         const rawJson = document.getElementById('customQuestionsJson').value.trim();
 
-        let questions = [];
+        let questions = JSON.parse(JSON.stringify(FALLBACK_SAMPLE_QUESTIONS));
         if (rawJson) {
-          questions = JSON.parse(rawJson);
-          if (!Array.isArray(questions)) {
-            showToast('Questions JSON must be an array.', 'error');
+          const parsed = JSON.parse(rawJson);
+          if (!Array.isArray(parsed) || !parsed.length) {
+            showToast('Questions JSON must be a non-empty array.', 'error');
             return;
           }
-          for (let i = 0; i < questions.length; i++) {
-            const item = questions[i];
-            if (!item.q || !Array.isArray(item.options) || item.options.length < 2 || typeof item.ans !== 'number') {
-              showToast(`Invalid format at Question #${i + 1}.`, 'error');
+          for (let i = 0; i < parsed.length; i++) {
+            const q = parsed[i];
+            if (!q.q || !Array.isArray(q.options) || q.options.length < 2 || typeof q.ans !== 'number') {
+              showToast(`Invalid question format at index ${i + 1}.`, 'error');
               return;
             }
           }
+          questions = parsed;
         }
 
-        let pdfUrl = '';
+        let pdfData = null, pdfFileName = '', pdfUrl = '';
         if (localFile) {
-          pdfUrl = URL.createObjectURL(localFile);
+          pdfData = await readFileAsUint8Array(localFile);
+          pdfFileName = localFile.name;
         } else if (driveUrl) {
           pdfUrl = driveUrl;
         }
@@ -2106,6 +1613,8 @@
           id: `custom_${Date.now()}`,
           title,
           timeMinutes,
+          pdfData,
+          pdfFileName,
           pdfUrl,
           notes: null,
           questions
@@ -2113,32 +1622,26 @@
 
         appData[subject].push(newChapter);
 
-        // Save persistent copy (skip temporary blob: URLs)
+        // Persist metadata & URL to localStorage (binary PDF stays in memory for instant inline rendering)
         try {
-          const savedRaw = localStorage.getItem('mts_light_custom_chapters');
-          const savedObj = savedRaw ? JSON.parse(savedRaw) : {};
-          if (!savedObj[subject]) savedObj[subject] = [];
-          savedObj[subject].push({
-            ...newChapter,
-            pdfUrl: pdfUrl.startsWith('blob:') ? '' : pdfUrl
-          });
-          localStorage.setItem('mts_light_custom_chapters', JSON.stringify(savedObj));
-        } catch (storageErr) {
-          console.warn('Could not persist to localStorage:', storageErr);
-        }
+          const saved = JSON.parse(localStorage.getItem('mts_master_custom_chapters') || '{}');
+          if (!saved[subject]) saved[subject] = [];
+          saved[subject].push({ ...newChapter, pdfData: null, pdfFileName: '' });
+          localStorage.setItem('mts_master_custom_chapters', JSON.stringify(saved));
+        } catch (e) { /* ignore quota errors */ }
 
         closeAddChapterModal();
         updateHomeStats();
         selectSubject(subject);
         goHome();
-        showToast(`Chapter "${title}" added!`, 'success');
+        showToast(`Chapter "${title}" saved! Click Read PDF to open inline.`, 'success');
       } catch (err) {
-        showToast('Invalid JSON format! Check commas and quotes.', 'error');
+        showToast('Invalid JSON format. Check quotes and commas.', 'error');
       }
     }
 
     /* =========================================================================
-       10. UTILITIES & INIT
+       10. UTILITIES & INITIALIZATION
        ========================================================================= */
     function escapeHtml(str) {
       return String(str)
@@ -2150,7 +1653,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadSavedCustomChapters();
+      loadCustomChapters();
       loadSavedHeroBanner();
       updateHomeStats();
       selectSubject('maths');
